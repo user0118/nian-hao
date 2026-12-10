@@ -539,6 +539,12 @@ export const Ui2Mixin = {
     if (this.hud) this.hud.setVisible(true);
   },
 
+  // 入境卡上选的国籍、护照号（打码）。马来西亚护照号是 A 开头，其他国家不写字母
+  idInfo() {
+    const n = this.profile.nationality;
+    return { nation: n && n !== 'Other' ? n : 'Your country', pass: n === 'Malaysia' ? 'A•••••' : '••••••' };
+  },
+
   phoneText(t, over = {}) {
     const objs = this.t2(t, over);
     objs.forEach(o => { o.x -= 164; o.y -= 180; });
@@ -550,13 +556,15 @@ export const Ui2Mixin = {
   phoneSignup(s) {
     this.clearUI();
     this.mode = 'screen';
-    const passportName = { surname: 'TRAVELER', given: String(this.profile.name || 'ALEX').toUpperCase() };
+    // 护照上的名字 = 入境卡上填的姓和名（大写）
+    const passportName = { surname: String(this.profile.family || 'TRAVELER').toUpperCase(), given: String(this.profile.name || 'ALEX').toUpperCase() };
+    const id = this.idInfo();
     let fixed = false, failed = 0;
     const values = layer => {
       const F = FIELDS[layer];
       const v = fixed ? passportName : { surname: '', given: this.profile.name || 'Alex' };
       const color = '#3B1E14';
-      this.phoneText({ text: 'Your country', x: 44, y: F.nationality[4], size: 12, color: '#7A4224', anchor: 'lm' });
+      this.phoneText({ text: id.nation, x: 44, y: F.nationality[4], size: 12, color: '#7A4224', anchor: 'lm' });
       if (v.surname) this.phoneText({ text: v.surname, x: 44, y: F.surname[4], size: 12, color, anchor: 'lm' });
       this.phoneText({ text: v.given, x: 44, y: F.given[4], size: 12, color, anchor: 'lm' });
       this.phoneText({ text: '••/••/••••', x: 44, y: F.dob[4], size: 12, color, anchor: 'lm' });
@@ -571,7 +579,7 @@ export const Ui2Mixin = {
     };
     const showForm = (layer, hint = true) => {
       this.ui.removeAll(true);
-      this.openPhone(layer);
+      this.openPhone(layer, { text: { 'E••••••••': id.pass } });
       values(layer);
       if (layer === 'signup_fail') {
         fixHot(layer);
@@ -597,7 +605,7 @@ export const Ui2Mixin = {
     };
     const okScreen = () => {
       this.ui.removeAll(true);
-      this.openPhone('signup_ok');
+      this.openPhone('signup_ok', { text: { 'E••••••••': id.pass } });
       this.primary2(BTN.signup_ok.Continue, () => { this.closePhone(); this.next(); });
     };
     showForm('signup_form');
@@ -759,7 +767,8 @@ export const Ui2Mixin = {
       this.ui.add(d);
       return d;
     };
-    const fix = { '•••• •••• •••• 4417': '•••• 4417', 'A••••••••': 'A•••••' };
+    const id = this.idInfo();
+    const fix = { '•••• •••• •••• 4417': '•••• 4417', 'A••••••••': id.pass, 'Malaysia': id.nation };
     const step = n => {
       this.clearUI();
       this.mode = 'screen';
@@ -791,7 +800,7 @@ export const Ui2Mixin = {
     const show = () => {
       this.clearUI();
       this.mode = 'screen';
-      const over = { 'A•••••••': 'A•••••' };
+      const over = { 'A•••••••': this.idInfo().pass };
       if (amt) over['¥76.00'] = amt;
       this.screen2(card ? 'tax_refund_card' : 'tax_refund_cash', { text: over });
       this.hot(BTN.tax_refund.Cash, () => { card = false; show(); });
