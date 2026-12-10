@@ -12,6 +12,9 @@ const PRO = 'assets/prologue_v1/';
 const P = 'u2:';
 const C = { text: '#4A2414', grey: '#8C7A68', cream: '#FCEBC8', red: 0xC0392B };
 // 入境卡上的输入框（量自 B 的预览图）
+const NATIONS = ['Malaysia', 'Singapore', 'Indonesia', 'Thailand', 'Vietnam', 'Philippines', 'Japan', 'South Korea',
+  'India', 'Australia', 'New Zealand', 'United Kingdom', 'Ireland', 'France', 'Germany', 'Italy', 'Spain',
+  'Netherlands', 'Russia', 'United States', 'Canada', 'Mexico', 'Brazil', 'Other'];
 const FIELD = {
   family: [268, 91, 194, 22], given: [268, 137, 194, 22],
   dd: [268, 182, 58, 20], mm: [335, 182, 58, 20], yyyy: [402, 182, 60, 20],
@@ -166,7 +169,7 @@ export const CabinMixin = {
     this.ui.add(this.add.image(m.x, m.y, 'pr_mimi_body').setOrigin(0));
     this.ui.add(this.add.image(0, 0, 'pr_arrival').setOrigin(0));
     this.ui.add(this.add.image(m.x, m.y, 'pr_mimi_hooves').setOrigin(0));
-    const val = { family: '', given: '', dd: '', mm: '', yyyy: '' };
+    const val = { family: '', given: '', dd: '', mm: '', yyyy: '', nationality: '' };
     const vt = {};
     U.texts.forEach(t => {
       const objs = this.t2({ ...t, bold: t.text === 'Done' });
@@ -181,7 +184,7 @@ export const CabinMixin = {
     };
     vt.family = line('family', '');
     vt.given = line('given', '');
-    line('nationality', 'Malaysia', C.grey);
+    vt.nationality = line('nationality', 'Choose ▾', C.grey);
     line('flight', 'FL 0201', C.grey);
     // 闪烁的光标
     const cur = this.add.rectangle(0, 0, 2, 14, 0x4A2414).setOrigin(0, 0.5).setVisible(false);
@@ -216,6 +219,19 @@ export const CabinMixin = {
       el.style.cursor = 'pointer';
       el.addEventListener('change', () => { val[k] = el.value; vt[k].setText(el.value || k.toUpperCase()); });
     });
+    // 国籍：下拉框（常见来华游客的国家 + Other），不再写死 Malaysia
+    {
+      const el = document.createElement('select');
+      el.dataset.f = 'nationality';
+      el.setAttribute('aria-label', 'Nationality');
+      el.innerHTML = '<option value="">Choose</option>' + NATIONS.map(v => `<option>${v}</option>`).join('');
+      this.domOver(FIELD.nationality, el);
+      el.style.cursor = 'pointer';
+      el.addEventListener('change', () => {
+        val.nationality = el.value;
+        vt.nationality.setText(el.value || 'Choose ▾').setColor(el.value ? C.text : C.grey);
+      });
+    }
     const outline = (r) => {
       const g = this.add.rectangle(r[0], r[1], r[2], r[3], 0, 0).setOrigin(0).setStrokeStyle(2, C.red);
       this.ui.add(g);
@@ -226,8 +242,9 @@ export const CabinMixin = {
       // 按年、月、日直接比（不经过时区换算），排除 2 月 30 日这种日子
       const ok = () => { const t = new Date(+val.yyyy, +val.mm - 1, +val.dd); return t.getFullYear() === +val.yyyy && t.getMonth() === +val.mm - 1 && t.getDate() === +val.dd; };
       const z = val.yyyy && val.mm && val.dd && ok(date) ? zodiacOf(date) : null;
-      if (!val.given.trim() || !z) {
+      if (!val.given.trim() || !z || !val.nationality) {
         if (!val.given.trim()) outline(FIELD.given);
+        if (!val.nationality) outline(FIELD.nationality);
         if (!z) ['dd', 'mm', 'yyyy'].forEach(k => outline(FIELD[k]));
         return;
       }
@@ -235,6 +252,7 @@ export const CabinMixin = {
       this.profile.name = val.given.trim();
       this.profile.family = val.family.trim();
       this.profile.zodiac = z;
+      this.profile.nationality = val.nationality;
       this.registry.set('profile', this.profile);
       if (z.en === 'Sheep') this.S.flags.benming = true;   // 2027 是羊年：本命年
       this.clearDom();

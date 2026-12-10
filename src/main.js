@@ -1332,7 +1332,7 @@ async function startWithFont(profile) {
     await Promise.race([document.fonts.load('12px "FusionPixel"', '年好Aa'), timeout]);
     PIXEL_FONT = document.fonts.check('12px "FusionPixel"', '年好Aa');
   } catch (e) { PIXEL_FONT = false; }
-  if (!PIXEL_FONT) console.warn('[年好] 没读到像素字体 assets/fonts/fusion-pixel-12px-proportional-zh_hans.ttf，先用普通字体');
+  if (!PIXEL_FONT) console.warn('[年好] 没读到像素字体 assets/fonts/fusion-pixel-subset.ttf，先用普通字体');
   startGame(profile);
 }
 
