@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>年好！Nian Hao!</title>
+  <style>
+    /* 缝合像素字体 Fusion Pixel Font 12px（OFL-1.1），文件放在 assets/fonts/ */
+    @font-face {
+      font-family: "FusionPixel";
+      src: url("assets/fonts/fusion-pixel-12px-proportional-zh_hans.ttf") format("truetype");
+      font-display: block;
+    }
+    :root {
+      --brick: #A8443B; --gold: #D5AE72; --ivory: #E8D8B9; --green: #40534B;
+      --coffee: #40332E; --cream: #F1E8D8; --soft: #5E4B43; --misty: #82959A;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      background: var(--coffee); overflow: hidden;
+      font: 15px/1.5 "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+      color: var(--coffee);
+    }
+    /* 像素画放大时保持锐利 */
+    canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
+
+    /* ---------- 创建角色 ---------- */
+    #create {
+      position: fixed; inset: 0; overflow-y: auto;
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 24px 16px;
+    }
+    #create[hidden] { display: none; }
+    .card {
+      width: min(920px, 100%);
+      background: var(--cream);
+      border: 3px solid var(--coffee);
+      box-shadow: 0 0 0 4px var(--ivory) inset, 0 0 0 5px var(--brick) inset;
+      padding: 28px 32px 24px;
+    }
+    .head { margin-bottom: 18px; }
+    .head h1 { margin: 0; font-size: 30px; line-height: 1.1; color: var(--brick); }
+    .head p { margin: 4px 0 0; color: var(--soft); }
+    .cols { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; }
+    .stage {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .stage .box {
+      width: 176px; height: 232px; display: grid; place-items: center;
+      background: var(--misty); border: 3px solid var(--coffee);
+    }
+    #zodiac { text-align: center; font-size: 14px; }
+    #zodiac .zimg { width: 48px; height: 48px; image-rendering: pixelated; display: block; margin: 0 auto 4px; }
+    #benming {
+      background: var(--brick); color: var(--cream); padding: 4px 10px;
+      font-size: 13px; text-align: center;
+    }
+    .privacy { font-size: 12px; color: var(--soft); text-align: center; }
+    label.field { display: block; font-weight: 600; margin: 0 0 4px; }
+    input[type=text], input[type=date] {
+      width: 100%; min-height: 44px; padding: 8px 10px; font: inherit;
+      background: #fff; color: var(--coffee); border: 2px solid var(--coffee);
+    }
+    .row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-bottom: 14px; }
+    fieldset { border: 0; padding: 0; margin: 0 0 12px; }
+    legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
+    .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    .opt {
+      min-height: 40px; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--cream); color: var(--coffee);
+      border: 2px solid var(--coffee); box-shadow: 0 3px 0 var(--ivory);
+    }
+    .opt[aria-pressed=true] { background: var(--gold); border-color: var(--brick); }
+    .opt:disabled { opacity: .4; cursor: not-allowed; }
+    .sw { width: 16px; height: 16px; border: 2px solid var(--coffee); flex: none; }
+    #color-note { font-size: 12px; color: var(--soft); margin: 4px 0 0; }
+    .foot { display: flex; justify-content: flex-end; margin-top: 8px; }
+    #go {
+      min-height: 48px; padding: 0 28px; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer;
+      background: var(--brick); color: var(--cream); border: 3px solid var(--coffee);
+      box-shadow: 0 4px 0 #863530;
+    }
+    #go:disabled { opacity: .45; cursor: not-allowed; }
+    button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    @media (max-width: 720px) {
+      .cols { grid-template-columns: minmax(0, 1fr); }
+      .row2 { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* ---------- 穿越过场（序章动画做好后替换） ---------- */
+    #warp {
+      position: fixed; inset: 0; display: grid; place-items: center; text-align: center;
+      background: var(--coffee); color: var(--cream); animation: warp 2.2s ease-in-out both;
+    }
+    #warp[hidden] { display: none; }
+    #warp .big { font-size: 28px; font-weight: 700; color: var(--gold); }
+    #warp .bar { width: 220px; height: 10px; margin: 18px auto 0; border: 2px solid var(--cream); }
+    #warp .bar i { display: block; height: 100%; background: var(--brick); animation: fill 2s steps(10) both; }
+    @keyframes warp { 0% { background: #fff; } 15% { background: var(--coffee); } }
+    @keyframes fill { from { width: 0; } to { width: 100%; } }
+
+    /* ---------- 手机竖屏提示 ---------- */
+    #rotate {
+      display: none; position: fixed; inset: 0; z-index: 10;
+      background: var(--coffee); color: var(--cream); font-size: 18px; text-align: center;
+      align-items: center; justify-content: center;
+    }
+    @media (orientation: portrait) and (max-width: 900px) { #rotate { display: flex; } }
+  </style>
+</head>
+<body>
+  <div id="rotate">请横屏游玩<br>Please rotate your phone</div>
+
+  <!-- 名字和生日改在游戏里机舱的入境卡上填（12-10），这里不再放网页表单 -->
+
+  <!-- 穿越过场 -->
+  <div id="warp" hidden>
+    <div>
+      <div class="big">Travelling to Shanghai…</div>
+      <div>穿越中 · 2027 年 2 月 · 上海</div>
+      <div class="bar"><i></i></div>
+    </div>
+  </div>
+
+  <script src="lib/phaser.min.js"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

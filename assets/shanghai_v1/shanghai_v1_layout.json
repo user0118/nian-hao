@@ -1,0 +1,1351 @@
+{
+ "version": "shanghai_v1 (2026-12-10)",
+ "canvas": [
+  640,
+  360
+ ],
+ "scenes": [
+  {
+   "id": "sh0_border_hall",
+   "bg": "scenes/scene_sh0_border_hall_bg.png",
+   "tint": "#FFF4E6",
+   "horizon": 205,
+   "scale_rule": "scale(feet) = 3 * (feet - 205) / (356 - 205)",
+   "origin": [
+    0.5,
+    0.958
+   ],
+   "start": {
+    "player": {
+     "x": 330,
+     "feet": 356,
+     "frame": 13
+    },
+    "mimi": {
+     "x": 430,
+     "feet": 350,
+     "frame": 0
+    }
+   },
+   "walkers": [
+    {
+     "sheet": "crowd_short_black_light_navy",
+     "size": 1.0,
+     "speed": 8.0,
+     "start_offset_ms": 0,
+     "mode": "waypoints",
+     "points": [
+      {
+       "x": 205,
+       "feet": 262,
+       "pause_ms": 4500,
+       "face": "up"
+      },
+      {
+       "x": 205,
+       "feet": 258,
+       "pause_ms": 3000,
+       "face": "up"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_long_goldbrown_light_olive",
+     "size": 1.0,
+     "speed": 8.0,
+     "start_offset_ms": 1500,
+     "mode": "waypoints",
+     "points": [
+      {
+       "x": 214,
+       "feet": 282,
+       "pause_ms": 5250,
+       "face": "up"
+      },
+      {
+       "x": 214,
+       "feet": 278,
+       "pause_ms": 3000,
+       "face": "up"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_hijab_none_tan_wine",
+     "size": 1.0,
+     "speed": 8.0,
+     "start_offset_ms": 750,
+     "mode": "waypoints",
+     "points": [
+      {
+       "x": 548,
+       "feet": 260,
+       "pause_ms": 3750,
+       "face": "up"
+      },
+      {
+       "x": 548,
+       "feet": 256,
+       "pause_ms": 3750,
+       "face": "up"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_buzz_black_deep_grey",
+     "size": 1.0,
+     "speed": 8.0,
+     "start_offset_ms": 2250,
+     "mode": "waypoints",
+     "points": [
+      {
+       "x": 556,
+       "feet": 280,
+       "pause_ms": 4500,
+       "face": "up"
+      },
+      {
+       "x": 556,
+       "feet": 276,
+       "pause_ms": 3000,
+       "face": "up"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_sidepart_darkbrown_medium_cream_old",
+     "size": 1.0,
+     "speed": 6.7,
+     "start_offset_ms": 3750,
+     "mode": "waypoints",
+     "points": [
+      {
+       "x": 110,
+       "feet": 266,
+       "pause_ms": 6000,
+       "face": "up"
+      },
+      {
+       "x": 110,
+       "feet": 262,
+       "pause_ms": 3000,
+       "face": "up"
+      }
+     ]
+    }
+   ],
+   "idlers": [],
+   "npcs": [
+    {
+     "sprite": "npc_sh_border_officer",
+     "x": 320,
+     "feet": 240,
+     "scale": 1.5,
+     "bubble": true,
+     "click": [
+      302,
+      176,
+      36,
+      40
+     ],
+     "stop": "booth",
+     "behind_counter": {
+      "counter_polygon": [
+       [
+        286,
+        209
+       ],
+       [
+        354,
+        209
+       ],
+       [
+        354,
+        246
+       ],
+       [
+        286,
+        246
+       ]
+      ],
+      "glass_polygon": [
+       [
+        292,
+        182
+       ],
+       [
+        350,
+        182
+       ],
+       [
+        350,
+        209
+       ],
+       [
+        292,
+        209
+       ]
+      ],
+      "glass_alpha": 72,
+      "note": "draw him on the bg -> paste the bg pixels of the counter polygon back (hides his lower body) -> paste the bg glass polygon at 72/255 over him"
+     }
+    }
+   ],
+   "stops": {
+    "booth": {
+     "player": [
+      306,
+      306
+     ],
+     "player_face": 13,
+     "mimi": [
+      352,
+      312
+     ],
+     "mimi_face": 0
+    }
+   },
+   "next": "after the dialog: border check UI (ui/border_check_*) -> visa-free reveal (sh-q6)",
+   "note": "travellers queue at the left and right booths with their backs to the camera, shuffling forward",
+   "keep_clear": [
+    {
+     "x": 306,
+     "feet": 306,
+     "r": 30
+    },
+    {
+     "x": 352,
+     "feet": 312,
+     "r": 30
+    }
+   ]
+  },
+  {
+   "id": "sh3_metro_taxrefund",
+   "bg": "scenes/scene_sh3_metro_taxrefund_bg.png",
+   "tint": "#FFECD6",
+   "horizon": 205,
+   "scale_rule": "scale(feet) = 3 * (feet - 205) / (356 - 205)",
+   "origin": [
+    0.5,
+    0.958
+   ],
+   "start": {
+    "player": {
+     "x": 330,
+     "feet": 356,
+     "frame": 13
+    },
+    "mimi": {
+     "x": 430,
+     "feet": 350,
+     "frame": 0
+    }
+   },
+   "walkers": [
+    {
+     "sheet": "crowd_short_black_medium_navy",
+     "size": 1.0,
+     "speed": 20.0,
+     "start_offset_ms": 0,
+     "mode": "loop",
+     "from": {
+      "x": 250,
+      "feet": 300
+     },
+     "to": {
+      "x": 300,
+      "feet": 230
+     },
+     "pause_ms": 0,
+     "fade_ends": true
+    },
+    {
+     "sheet": "crowd_long_darkbrown_light_mustard",
+     "size": 1.0,
+     "speed": 18.7,
+     "start_offset_ms": 3000,
+     "mode": "loop",
+     "from": {
+      "x": 330,
+      "feet": 232
+     },
+     "to": {
+      "x": 226,
+      "feet": 304
+     },
+     "pause_ms": 0,
+     "fade_ends": true
+    },
+    {
+     "sheet": "crowd_bun_black_light_wine",
+     "size": 1.0,
+     "speed": 13.3,
+     "start_offset_ms": 0,
+     "mode": "waypoints",
+     "points": [
+      {
+       "x": 300,
+       "feet": 232,
+       "pause_ms": 1500,
+       "face": "up"
+      },
+      {
+       "x": 300,
+       "feet": 232,
+       "pause_ms": 2250,
+       "face": "up"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_curly_black_light_teal_kid",
+     "size": 0.82,
+     "speed": 13.3,
+     "start_offset_ms": 0,
+     "mode": "follow",
+     "note": "child walking next to the previous walker (the mother), same path, offset a few px"
+    }
+   ],
+   "idlers": [
+    {
+     "sheet": "npc_passerby_p04",
+     "x": 262,
+     "feet": 230,
+     "start_frame": 1
+    }
+   ],
+   "npcs": [
+    {
+     "sprite": "npc_sh_taxrefund_staff",
+     "x": 494,
+     "feet": 248,
+     "scale": 1.5,
+     "bubble": true,
+     "click": [
+      476,
+      184,
+      36,
+      40
+     ],
+     "stop": "counter",
+     "behind_counter": {
+      "counter_polygon": [
+       [
+        456,
+        218
+       ],
+       [
+        537,
+        224
+       ],
+       [
+        537,
+        275
+       ],
+       [
+        456,
+        258
+       ]
+      ],
+      "note": "draw her on the bg -> paste the bg pixels of the counter polygon back (hides her lower body)"
+     }
+    }
+   ],
+   "stops": {
+    "counter": {
+     "player": [
+      440,
+      306
+     ],
+     "player_face": 9,
+     "mimi": [
+      400,
+      312
+     ],
+     "mimi_face": 0
+    }
+   },
+   "next": "after the dialog: ui/tax_refund_cash -> sh-q7 reveal -> service card sh-c2",
+   "note": "no New Year decorations on purpose (B: metro stations rarely have them). Walkers go in and out of the gates; mother + child; one passer-by waiting.",
+   "keep_clear": [
+    {
+     "x": 440,
+     "feet": 306,
+     "r": 30
+    },
+    {
+     "x": 400,
+     "feet": 312,
+     "r": 30
+    }
+   ]
+  }
+ ],
+ "ui": {
+  "border_check_before": {
+   "layer": "ui/border_check_before.png",
+   "text": [
+    {
+     "text": "Border check 边检",
+     "x": 319.0,
+     "y": 142.0,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "cjk"
+    },
+    {
+     "text": "Hand over passport",
+     "x": 554.0,
+     "y": 320.5,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    }
+   ],
+   "slots": {
+    "avatar": {
+     "passport_photo": [
+      251,
+      263,
+      34,
+      34
+     ],
+     "face_circle": {
+      "cx": 506,
+      "cy": 240,
+      "r": 32
+     },
+     "note": "grey placeholder heads from the reference; A may draw the player bust here instead"
+    }
+   },
+   "note": "player presses \"Hand over passport\" -> stamped state (the ENTRY stamp + \"Welcome to China!\" ribbon are baked into the stamped layer; animate: stamp drops in 150 ms with a 2 px bounce)"
+  },
+  "border_check_stamped": {
+   "layer": "ui/border_check_stamped.png",
+   "text": [
+    {
+     "text": "Border check 边检",
+     "x": 319.0,
+     "y": 142.0,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "cjk"
+    },
+    {
+     "text": "Continue",
+     "x": 554.0,
+     "y": 320.5,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    }
+   ],
+   "slots": {
+    "avatar": {
+     "passport_photo": [
+      251,
+      263,
+      34,
+      34
+     ],
+     "face_circle": {
+      "cx": 506,
+      "cy": 240,
+      "r": 32
+     },
+     "note": "grey placeholder heads from the reference; A may draw the player bust here instead"
+    }
+   }
+  },
+  "wallet_a": {
+   "layer": "ui/wallet_a.png",
+   "text": [
+    {
+     "text": "Wallet 钱包",
+     "x": 207.0,
+     "y": 89.0,
+     "size": 12,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "cjk"
+    },
+    {
+     "text": "+ Add card",
+     "x": 210.0,
+     "y": 242.0,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Add card 绑卡",
+     "x": 433.0,
+     "y": 89.0,
+     "size": 12,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "cjk"
+    },
+    {
+     "text": "•••• •••• •••• 4417",
+     "x": 389.0,
+     "y": 134.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "12 / 28",
+     "x": 389.0,
+     "y": 175.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Name as on passport",
+     "x": 389.0,
+     "y": 216.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Next",
+     "x": 431.0,
+     "y": 265.0,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin"
+    }
+   ],
+   "slots": {
+    "phones": [
+     {
+      "step": "home",
+      "x": 101,
+      "y": 40,
+      "w": 212,
+      "h": 280
+     },
+     {
+      "step": "add",
+      "x": 327,
+      "y": 40,
+      "w": 212,
+      "h": 280
+     }
+    ]
+   },
+   "note": "two phone screens side by side: a = Wallet + Add card, b = Verify + Done. Passport number starts with A (Malaysia)."
+  },
+  "wallet_b": {
+   "layer": "ui/wallet_b.png",
+   "text": [
+    {
+     "text": "Verify 验证",
+     "x": 207.0,
+     "y": 89.0,
+     "size": 12,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "cjk"
+    },
+    {
+     "text": "A••••••••",
+     "x": 198.0,
+     "y": 140.0,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Malaysia",
+     "x": 178.0,
+     "y": 198.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Verify",
+     "x": 209.0,
+     "y": 252.0,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Done 完成",
+     "x": 433.0,
+     "y": 89.0,
+     "size": 12,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "cjk"
+    },
+    {
+     "text": "Card linked successfully!",
+     "x": 433.0,
+     "y": 189.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Please keep your",
+     "x": 379.0,
+     "y": 217.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "card safe.",
+     "x": 379.0,
+     "y": 231.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "OK",
+     "x": 432.0,
+     "y": 267.0,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin"
+    }
+   ],
+   "slots": {
+    "phones": [
+     {
+      "step": "verify",
+      "x": 101,
+      "y": 40,
+      "w": 212,
+      "h": 280
+     },
+     {
+      "step": "done",
+      "x": 327,
+      "y": 40,
+      "w": 212,
+      "h": 280
+     }
+    ]
+   },
+   "note": "two phone screens side by side: a = Wallet + Add card, b = Verify + Done. Passport number starts with A (Malaysia).",
+   "dialog": {
+    "box": "dialog v2, right-box size, placed at [16, 286, 322, 70]",
+    "speaker": "Airport staff",
+    "portrait": "portraits/portrait_sh_airport_staff_smile.png",
+    "text_size": 12,
+    "lines": [
+     "Your card has been added!"
+    ],
+    "note": "one line -> vertically centred in the box; two lines -> y = box_y + 30 + 16*i"
+   }
+  },
+  "news_flash_sh": {
+   "layer": "ui/news_flash_sh.png",
+   "text": [
+    {
+     "text": "Shanghai: #1 in inbound",
+     "x": 320.0,
+     "y": 178.0,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "travel bookings, Spring Festival 2026.",
+     "x": 320.0,
+     "y": 198.0,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "Source: Qunar booking data · as of 2026",
+     "x": 320.0,
+     "y": 238.0,
+     "size": 12,
+     "color": "#7A5A42",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Got it",
+     "x": 432.0,
+     "y": 267.0,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    }
+   ],
+   "note": "\"#1\" is baked into the layer (same as Beijing's #2). Show over the dimmed SH-1 airport scene."
+  },
+  "pay_scan": {
+   "layer": "ui/phone/pay_scan.png",
+   "text": [
+    {
+     "text": "Scan 扫一扫",
+     "x": 164.0,
+     "y": 60.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "cjk",
+     "bold": true
+    },
+    {
+     "text": "Scan the shop's QR code",
+     "x": 164.0,
+     "y": 310.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin"
+    }
+   ],
+   "phone": {
+    "x": 24,
+    "y": 4,
+    "size": [
+     280,
+     352
+    ]
+   },
+   "note": "Beijing scan-to-pay screens with the airport convenience store: shop view, clerk ID photo, \"Convenience Store\". Amount is a placeholder."
+  },
+  "pay_pay": {
+   "layer": "ui/phone/pay_pay.png",
+   "text": [
+    {
+     "text": "Pay 付款",
+     "x": 164.0,
+     "y": 60.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "cjk",
+     "bold": true
+    },
+    {
+     "text": "福",
+     "x": 235.0,
+     "y": 105.0,
+     "size": 12,
+     "color": "#FFF6E0",
+     "anchor": "mm",
+     "font": "cjk",
+     "bold": true
+    },
+    {
+     "text": "Convenience Store",
+     "x": 164.0,
+     "y": 151.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "¥ 30.00",
+     "x": 164.0,
+     "y": 181.0,
+     "size": 24,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "1",
+     "x": 84.0,
+     "y": 214.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "2",
+     "x": 164.0,
+     "y": 214.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "3",
+     "x": 244.0,
+     "y": 214.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "4",
+     "x": 84.0,
+     "y": 239.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "5",
+     "x": 164.0,
+     "y": 239.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "6",
+     "x": 244.0,
+     "y": 239.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "7",
+     "x": 84.0,
+     "y": 264.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "8",
+     "x": 164.0,
+     "y": 264.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "9",
+     "x": 244.0,
+     "y": 264.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "0",
+     "x": 164.0,
+     "y": 289.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "Pay",
+     "x": 164.0,
+     "y": 313.0,
+     "size": 12,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    }
+   ],
+   "phone": {
+    "x": 24,
+    "y": 4,
+    "size": [
+     280,
+     352
+    ]
+   },
+   "note": "Beijing scan-to-pay screens with the airport convenience store: shop view, clerk ID photo, \"Convenience Store\". Amount is a placeholder."
+  },
+  "pay_confirm": {
+   "layer": "ui/phone/pay_confirm.png",
+   "text": [
+    {
+     "text": "¥30.00",
+     "x": 164.0,
+     "y": 224.0,
+     "size": 20,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "Bank card ••88",
+     "x": 78.0,
+     "y": 253.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Confirm payment",
+     "x": 164.0,
+     "y": 290.0,
+     "size": 12,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "Convenience Store",
+     "x": 164.0,
+     "y": 151.0,
+     "size": 12,
+     "color": "#6E5A48",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "¥ 30.00",
+     "x": 164.0,
+     "y": 181.0,
+     "size": 24,
+     "color": "#6E5A48",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "Pay 付款",
+     "x": 164.0,
+     "y": 60.0,
+     "size": 12,
+     "color": "#6E5A48",
+     "anchor": "mm",
+     "font": "cjk",
+     "bold": true
+    }
+   ],
+   "phone": {
+    "x": 24,
+    "y": 4,
+    "size": [
+     280,
+     352
+    ]
+   },
+   "note": "Beijing scan-to-pay screens with the airport convenience store: shop view, clerk ID photo, \"Convenience Store\". Amount is a placeholder."
+  },
+  "pay_paid": {
+   "layer": "ui/phone/pay_paid.png",
+   "text": [
+    {
+     "text": "Paid 支付成功",
+     "x": 164.0,
+     "y": 60.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "cjk",
+     "bold": true
+    },
+    {
+     "text": "¥30.00",
+     "x": 164.0,
+     "y": 228.0,
+     "size": 24,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "Paid to Convenience Store",
+     "x": 164.0,
+     "y": 252.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Done",
+     "x": 164.0,
+     "y": 297.0,
+     "size": 12,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    }
+   ],
+   "phone": {
+    "x": 24,
+    "y": 4,
+    "size": [
+     280,
+     352
+    ]
+   },
+   "note": "Beijing scan-to-pay screens with the airport convenience store: shop view, clerk ID photo, \"Convenience Store\". Amount is a placeholder."
+  },
+  "tax_shopping": {
+   "layer": "ui/tax_shopping.png",
+   "text": [
+    {
+     "text": "New Year shopping 年货",
+     "x": 319.5,
+     "y": 48.0,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "cjk"
+    },
+    {
+     "text": "Red Lantern",
+     "x": 268.0,
+     "y": 112.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "¥12.00",
+     "x": 385.0,
+     "y": 112.0,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Sweets Gift Box",
+     "x": 268.0,
+     "y": 150.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "¥28.00",
+     "x": 385.0,
+     "y": 150.0,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Silk Scarf",
+     "x": 268.0,
+     "y": 189.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "¥36.00",
+     "x": 385.0,
+     "y": 189.0,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "TOTAL",
+     "x": 219.0,
+     "y": 232.0,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "¥76.00",
+     "x": 361.0,
+     "y": 232.0,
+     "size": 24,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "Tax refund available",
+     "x": 291.0,
+     "y": 258.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Get tax refund",
+     "x": 321.0,
+     "y": 297.0,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    }
+   ],
+   "note": "shown in the Yu Garden shop (SH-2). Item names + prices are placeholders (¥12 / ¥28 / ¥36, total ¥76) until C confirms; refund threshold also from C."
+  },
+  "tax_refund_cash": {
+   "layer": "ui/tax_refund_cash.png",
+   "text": [
+    {
+     "text": "Tax refund 退税",
+     "x": 320.0,
+     "y": 48.0,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "cjk"
+    },
+    {
+     "text": "A•••••••",
+     "x": 239.0,
+     "y": 120.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "¥76.00",
+     "x": 387.0,
+     "y": 141.0,
+     "size": 24,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "Refund amount",
+     "x": 387.0,
+     "y": 162.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Cash",
+     "x": 354.0,
+     "y": 201.0,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Card",
+     "x": 422.0,
+     "y": 201.0,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Please collect your",
+     "x": 257.0,
+     "y": 242.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "refund at the counter.",
+     "x": 257.0,
+     "y": 256.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Confirm",
+     "x": 323.0,
+     "y": 295.0,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin"
+    }
+   ],
+   "note": "shown at the metro tax-refund point (SH-3). Cash / Card toggle: tap swaps to tax_refund_card. Amount is a placeholder."
+  },
+  "tax_refund_card": {
+   "layer": "ui/tax_refund_card.png",
+   "text": [
+    {
+     "text": "Tax refund 退税",
+     "x": 320.0,
+     "y": 48.0,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "cjk"
+    },
+    {
+     "text": "A•••••••",
+     "x": 239.0,
+     "y": 120.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "¥76.00",
+     "x": 387.0,
+     "y": 141.0,
+     "size": 24,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "Refund amount",
+     "x": 387.0,
+     "y": 162.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Cash",
+     "x": 354.0,
+     "y": 201.0,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Card",
+     "x": 422.0,
+     "y": 201.0,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Please collect your",
+     "x": 257.0,
+     "y": 242.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "refund at the counter.",
+     "x": 257.0,
+     "y": 256.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Confirm",
+     "x": 323.0,
+     "y": 295.0,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin"
+    }
+   ]
+  }
+ },
+ "portraits": {
+  "sh_border_officer": [
+   "portraits/portrait_sh_border_officer_smile.png",
+   "portraits/portrait_sh_border_officer_laugh.png",
+   "portraits/portrait_sh_border_officer_surprised.png"
+  ],
+  "sh_airport_staff": [
+   "portraits/portrait_sh_airport_staff_smile.png",
+   "portraits/portrait_sh_airport_staff_laugh.png",
+   "portraits/portrait_sh_airport_staff_surprised.png"
+  ],
+  "sh_shop_clerk": [
+   "portraits/portrait_sh_shop_clerk_smile.png",
+   "portraits/portrait_sh_shop_clerk_laugh.png",
+   "portraits/portrait_sh_shop_clerk_surprised.png"
+  ],
+  "sh_taxrefund_staff": [
+   "portraits/portrait_sh_taxrefund_staff_smile.png",
+   "portraits/portrait_sh_taxrefund_staff_laugh.png",
+   "portraits/portrait_sh_taxrefund_staff_surprised.png"
+  ],
+  "sh_yuyuan_vendor": [
+   "portraits/portrait_sh_yuyuan_vendor_smile.png",
+   "portraits/portrait_sh_yuyuan_vendor_laugh.png",
+   "portraits/portrait_sh_yuyuan_vendor_surprised.png"
+  ]
+ },
+ "dialog": "use the dialog v2 parts from beijing_v2 (ui/layers/dialog_box_*, name_plate_9slice, dialog_next)",
+ "dim_behind_ui": "UI layers are transparent: dim the scene behind them (#180E0A at about 0.30-0.45, same as Beijing)",
+ "speed_note": "speed = sprite px/s; on screen = speed × scale(feet). size < 1 = child (draw at scale × size).",
+ "text_note": "x / y in game px; y = centre of capital letters; anchor lm = left-middle, mm = centre. font latin = Fusion Pixel (latin), cjk = Fusion Pixel 12 (CJK). bold = draw twice, second copy x+1 px."
+}

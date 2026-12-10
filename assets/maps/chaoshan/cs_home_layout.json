@@ -1,0 +1,88 @@
+{
+ "size": [
+  640,
+  384
+ ],
+ "tile": 32,
+ "note": "Guesthouse interior, New Year's Eve night. '#' blocked, '.' walkable. Characters setTint(0xFFEEDD). bg depth 0, characters y-sorted. cs_home_table_fg.png is only shown during the dinner scene (depth 10) so seated characters look like they sit behind the table.",
+ "grid": [
+  "####################",
+  "####################",
+  "####################",
+  "####################",
+  "####################",
+  "###########...######",
+  "##......#########..#",
+  "##......#########..#",
+  "##......#########..#",
+  "##.#################",
+  "#..#####.###########",
+  "#..............#####"
+ ],
+ "player_spawn": {
+  "x": 96,
+  "y": 356
+ },
+ "triggers": [
+  {
+   "id": "cs_checkin",
+   "x": 262,
+   "y": 340,
+   "w": 64,
+   "h": 32,
+   "note": "talk to the owner at the counter"
+  },
+  {
+   "id": "cs_dinner",
+   "x": 420,
+   "y": 358,
+   "w": 96,
+   "h": 24,
+   "note": "sit down for New Year's Eve dinner -> dinner scene"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "npc_cs_owner",
+   "x": 164,
+   "y": 288,
+   "role": "check-in, stands behind the counter"
+  }
+ ],
+ "dinner_seats": [
+  {
+   "id": "player",
+   "x": 283,
+   "y": 245
+  },
+  {
+   "id": "npc_cs_grandma",
+   "x": 323,
+   "y": 221
+  },
+  {
+   "id": "npc_cs_owner",
+   "x": 374,
+   "y": 211
+  },
+  {
+   "id": "npc_cs_owner_wife",
+   "x": 425,
+   "y": 211
+  },
+  {
+   "id": "npc_cs_daughter",
+   "x": 476,
+   "y": 221
+  },
+  {
+   "id": "mimi",
+   "x": 516,
+   "y": 245
+  }
+ ],
+ "layers": {
+  "bg": "cs_home_bg.png",
+  "dinner_table_fg": "cs_home_table_fg.png"
+ }
+}

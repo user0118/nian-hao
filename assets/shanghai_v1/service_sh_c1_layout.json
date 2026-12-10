@@ -1,0 +1,152 @@
+{
+ "service_sh_c1": {
+  "layer": "ui/service_sh_c1.png",
+  "text": [
+   {
+    "text": "Service card",
+    "x": 320.0,
+    "y": 25.0,
+    "size": 16,
+    "color": "#FCEBC8",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "Pay with Alipay",
+    "x": 278.0,
+    "y": 65.0,
+    "size": 20,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "as a visitor",
+    "x": 278.0,
+    "y": 87.0,
+    "size": 20,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "1",
+    "x": 168.0,
+    "y": 123.0,
+    "size": 16,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "Download Alipay and sign up.",
+    "x": 198.0,
+    "y": 123.5,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "2",
+    "x": 168.0,
+    "y": 161.0,
+    "size": 16,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "Verify your passport in the app.",
+    "x": 198.0,
+    "y": 161.5,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "3",
+    "x": 168.0,
+    "y": 199.0,
+    "size": 16,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "Add your foreign bank card.",
+    "x": 198.0,
+    "y": 199.5,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "4",
+    "x": 168.0,
+    "y": 237.0,
+    "size": 16,
+    "color": "#4A2414",
+    "anchor": "mm",
+    "font": "latin"
+   },
+   {
+    "text": "Scan the shop's QR code to pay.",
+    "x": 198.0,
+    "y": 237.5,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "Watch out!",
+    "x": 184.0,
+    "y": 284.0,
+    "size": 12,
+    "color": "#2A140C",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "Over ¥200? A 3% fee applies.",
+    "x": 268.0,
+    "y": 277.0,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "Set it up before you fly.",
+    "x": 268.0,
+    "y": 292.0,
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "Tested by our team, Dec 10, 2026",
+    "x": 196.0,
+    "y": 324.0,
+    "size": 10,
+    "color": "#7A4224",
+    "anchor": "lm",
+    "font": "latin"
+   },
+   {
+    "text": "Save to handbook",
+    "x": 444.0,
+    "y": 325.0,
+    "size": 12,
+    "color": "#FCEBC8",
+    "anchor": "mm",
+    "font": "latin"
+   }
+  ],
+  "note": "Same layout as Beijing service cards (service_bj_c1). Step tiles + medal are baked into the layer. Title and source line sit 4 / 8 px lower than in the Beijing cards (B 12-10). Shown in SH-1 after the wallet screens; dim the scene behind it (#180E0A ~0.45)."
+ }
+}

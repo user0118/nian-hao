@@ -1,0 +1,77 @@
+{
+ "size": [
+  640,
+  360
+ ],
+ "cities": {
+  "shanghai": [
+   393,
+   227
+  ],
+  "beijing": [
+   344,
+   142
+  ],
+  "chengdu": [
+   249,
+   237
+  ],
+  "chaoshan": [
+   354,
+   307
+  ]
+ },
+ "sar_positions": {
+  "hongkong": [
+   333,
+   313
+  ],
+  "macau": [
+   321,
+   319
+  ]
+ },
+ "inset_rect": [
+  534,
+  218,
+  88,
+  134
+ ],
+ "source": "GS(2016)2923",
+ "routes": [
+  {
+   "from": "shanghai",
+   "to": "beijing",
+   "mode": "train"
+  },
+  {
+   "from": "beijing",
+   "to": "chengdu",
+   "mode": "TBD (train | plane)"
+  },
+  {
+   "from": "chengdu",
+   "to": "chaoshan",
+   "mode": "plane"
+  }
+ ],
+ "credit_text": {
+  "text": "审图号：GS(2016)2923号",
+  "x": 10,
+  "y": 342,
+  "origin": [
+   0,
+   0
+  ],
+  "color": "#6A3A2A",
+  "font_px": 12
+ },
+ "city_card": {
+  "size": [
+   224,
+   112
+  ],
+  "anchor": "card top-left = (cityX - 112, cityY - 125); pin_pointer at (cityX - 8, cardY + 110)",
+  "assets": "assets/ui/cards/ (ui_cards_v1)"
+ }
+}

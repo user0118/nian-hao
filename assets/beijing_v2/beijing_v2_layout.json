@@ -1,0 +1,3369 @@
+{
+ "version": "beijing_v2 (2026-12-09)",
+ "canvas": [
+  640,
+  360
+ ],
+ "text_note": "x / y in game px; y = centre of capital letters; anchor lm = left-middle, mm = centre. font latin = Fusion Pixel (latin), cjk = Fusion Pixel 12 (CJK). bold = draw twice, second copy x+1 px.",
+ "speed_note": "speed = sprite px/s; on screen = speed × scale(feet). Walk frame changes every 3 sprite px travelled; frames 0 and 2 dip 1 sprite px. size < 1 = child (draw at scale × size).",
+ "scenes": [
+  {
+   "id": "bj1_temple_gate",
+   "bg": "scenes/scene_bj1_temple_gate_bg.png",
+   "tint": "#FAF6F0",
+   "horizon": 192,
+   "scale_rule": "scale(feet) = 3 * (feet - 192) / (356 - 192)",
+   "origin": [
+    0.5,
+    0.958
+   ],
+   "start": {
+    "player": {
+     "x": 330,
+     "feet": 356,
+     "frame": 13
+    },
+    "mimi": {
+     "x": 430,
+     "feet": 350,
+     "frame": 0
+    }
+   },
+   "floor_polygon": [
+    [
+     0,
+     330
+    ],
+    [
+     60,
+     300
+    ],
+    [
+     110,
+     262
+    ],
+    [
+     115,
+     248
+    ],
+    [
+     230,
+     240
+    ],
+    [
+     245,
+     222
+    ],
+    [
+     395,
+     222
+    ],
+    [
+     410,
+     232
+    ],
+    [
+     440,
+     250
+    ],
+    [
+     470,
+     265
+    ],
+    [
+     540,
+     262
+    ],
+    [
+     560,
+     285
+    ],
+    [
+     640,
+     330
+    ],
+    [
+     640,
+     360
+    ],
+    [
+     0,
+     360
+    ]
+   ],
+   "walkers": [
+    {
+     "sheet": "crowd_long_darkbrown_tan_navy",
+     "size": 1.0,
+     "speed": 17.3,
+     "start_offset_ms": 0,
+     "mode": "waypoints",
+     "points": [
+      {
+       "x": 296,
+       "feet": 232,
+       "pause_ms": 3000,
+       "face": "up"
+      },
+      {
+       "x": 262,
+       "feet": 254,
+       "pause_ms": 750,
+       "face": "left"
+      },
+      {
+       "x": 226,
+       "feet": 252,
+       "pause_ms": 2250,
+       "face": "left"
+      },
+      {
+       "x": 276,
+       "feet": 240,
+       "pause_ms": 600,
+       "face": "right"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_curly_goldbrown_light_mustard_kid",
+     "size": 0.82,
+     "speed": 17.3,
+     "start_offset_ms": 0,
+     "mode": "waypoints",
+     "points": [
+      {
+       "x": 310,
+       "feet": 235,
+       "pause_ms": 3000,
+       "face": "up"
+      },
+      {
+       "x": 276,
+       "feet": 257,
+       "pause_ms": 750,
+       "face": "left"
+      },
+      {
+       "x": 240,
+       "feet": 255,
+       "pause_ms": 2250,
+       "face": "left"
+      },
+      {
+       "x": 290,
+       "feet": 243,
+       "pause_ms": 600,
+       "face": "right"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_short_black_light_grey_old",
+     "size": 1.0,
+     "speed": 12.0,
+     "start_offset_ms": 3000,
+     "mode": "waypoints",
+     "points": [
+      {
+       "x": 346,
+       "feet": 230,
+       "pause_ms": 3300,
+       "face": "up"
+      },
+      {
+       "x": 300,
+       "feet": 240,
+       "pause_ms": 1200,
+       "face": "left"
+      },
+      {
+       "x": 330,
+       "feet": 250,
+       "pause_ms": 1050,
+       "face": "down"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_bun_black_light_medium_wine_old",
+     "size": 1.0,
+     "speed": 12.0,
+     "start_offset_ms": 3000,
+     "mode": "waypoints",
+     "points": [
+      {
+       "x": 359,
+       "feet": 231,
+       "pause_ms": 3300,
+       "face": "up"
+      },
+      {
+       "x": 313,
+       "feet": 241,
+       "pause_ms": 1200,
+       "face": "left"
+      },
+      {
+       "x": 343,
+       "feet": 251,
+       "pause_ms": 1050,
+       "face": "down"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_buzz_black_deep_olive",
+     "size": 1.0,
+     "speed": 16.0,
+     "start_offset_ms": 5250,
+     "mode": "waypoints",
+     "points": [
+      {
+       "x": 206,
+       "feet": 252,
+       "pause_ms": 3750,
+       "face": "left"
+      },
+      {
+       "x": 244,
+       "feet": 240,
+       "pause_ms": 900,
+       "face": "right"
+      },
+      {
+       "x": 232,
+       "feet": 258,
+       "pause_ms": 750,
+       "face": "down"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_long_black_deep_teal_kid",
+     "size": 0.82,
+     "speed": 16.0,
+     "start_offset_ms": 5250,
+     "mode": "waypoints",
+     "points": [
+      {
+       "x": 194,
+       "feet": 256,
+       "pause_ms": 3750,
+       "face": "left"
+      },
+      {
+       "x": 232,
+       "feet": 244,
+       "pause_ms": 900,
+       "face": "right"
+      },
+      {
+       "x": 220,
+       "feet": 262,
+       "pause_ms": 750,
+       "face": "down"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_hijab_none_light_cream",
+     "size": 1.0,
+     "speed": 18.7,
+     "start_offset_ms": 1500,
+     "mode": "waypoints",
+     "points": [
+      {
+       "x": 372,
+       "feet": 234,
+       "pause_ms": 2100,
+       "face": "right"
+      },
+      {
+       "x": 330,
+       "feet": 236,
+       "pause_ms": 750,
+       "face": "left"
+      },
+      {
+       "x": 350,
+       "feet": 244,
+       "pause_ms": 1350,
+       "face": "down"
+      }
+     ]
+    }
+   ],
+   "idlers": [
+    {
+     "sheet": "npc_passerby_p09",
+     "x": 286,
+     "feet": 226,
+     "start_frame": 1
+    },
+    {
+     "sheet": "npc_passerby_p03",
+     "x": 248,
+     "feet": 226,
+     "start_frame": 2
+    }
+   ],
+   "npcs": [
+    {
+     "sprite": "npc_bj_tanghulu_vendor",
+     "x": 432,
+     "feet": 256,
+     "bubble": true,
+     "click": [
+      414,
+      196,
+      36,
+      62
+     ],
+     "stop": "vendor"
+    }
+   ],
+   "objects": [
+    {
+     "id": "gate",
+     "click": [
+      286,
+      168,
+      68,
+      56
+     ],
+     "stop": "gate",
+     "note": "点大门 → 走到护栏前 → 咩咩翻车台词"
+    },
+    {
+     "id": "notice_board",
+     "click": [
+      36,
+      176,
+      92,
+      124
+     ],
+     "stop": "board",
+     "note": "点公告栏 → 弹出告示卡（ui/notice）"
+    }
+   ],
+   "stops": {
+    "gate": {
+     "player": [
+      316,
+      246
+     ],
+     "player_face": 13,
+     "mimi": [
+      346,
+      250
+     ],
+     "mimi_face": 0
+    },
+    "vendor": {
+     "player": [
+      394,
+      266
+     ],
+     "player_face": 9,
+     "mimi": [
+      362,
+      270
+     ],
+     "mimi_face": 0
+    },
+    "board": {
+     "player": [
+      150,
+      292
+     ],
+     "player_face": 5,
+     "mimi": [
+      184,
+      296
+     ],
+     "mimi_face": 0,
+     "note": "建议值，预览里没演"
+    }
+   },
+   "keep_clear": [
+    {
+     "x": 316,
+     "feet": 246,
+     "r": 30
+    },
+    {
+     "x": 346,
+     "feet": 250,
+     "r": 30
+    },
+    {
+     "x": 394,
+     "feet": 266,
+     "r": 30
+    },
+    {
+     "x": 362,
+     "feet": 270,
+     "r": 30
+    },
+    {
+     "x": 150,
+     "feet": 292,
+     "r": 30
+    },
+    {
+     "x": 184,
+     "feet": 296,
+     "r": 30
+    }
+   ]
+  },
+  {
+   "id": "bj2_street",
+   "bg": "scenes/scene_bj2_street_bg.png",
+   "tint": "#FFE2CC",
+   "horizon": 188,
+   "scale_rule": "scale(feet) = 3 * (feet - 188) / (356 - 188)",
+   "origin": [
+    0.5,
+    0.958
+   ],
+   "start": {
+    "player": {
+     "x": 330,
+     "feet": 356,
+     "frame": 13
+    },
+    "mimi": {
+     "x": 430,
+     "feet": 350,
+     "frame": 0
+    }
+   },
+   "floor_polygon": [
+    [
+     0,
+     330
+    ],
+    [
+     190,
+     300
+    ],
+    [
+     200,
+     252
+    ],
+    [
+     290,
+     205
+    ],
+    [
+     345,
+     205
+    ],
+    [
+     420,
+     250
+    ],
+    [
+     440,
+     300
+    ],
+    [
+     560,
+     300
+    ],
+    [
+     600,
+     340
+    ],
+    [
+     640,
+     345
+    ],
+    [
+     640,
+     360
+    ],
+    [
+     0,
+     360
+    ]
+   ],
+   "walkers": [
+    {
+     "sheet": "crowd_bun_black_medium_olive",
+     "size": 1.0,
+     "speed": 20.0,
+     "start_offset_ms": 0,
+     "mode": "waypoints",
+     "points": [
+      {
+       "x": 306,
+       "feet": 206,
+       "pause_ms": 1500,
+       "face": "down"
+      },
+      {
+       "x": 282,
+       "feet": 238,
+       "pause_ms": 750,
+       "face": "left"
+      },
+      {
+       "x": 290,
+       "feet": 262,
+       "pause_ms": 1050,
+       "face": "down"
+      },
+      {
+       "x": 330,
+       "feet": 236,
+       "pause_ms": 750,
+       "face": "up"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_buzz_darkbrown_deep_wine",
+     "size": 1.0,
+     "speed": 20.0,
+     "start_offset_ms": 2250,
+     "mode": "waypoints",
+     "points": [
+      {
+       "x": 404,
+       "feet": 266,
+       "pause_ms": 3000,
+       "face": "right"
+      },
+      {
+       "x": 370,
+       "feet": 240,
+       "pause_ms": 750,
+       "face": "up"
+      },
+      {
+       "x": 340,
+       "feet": 210,
+       "pause_ms": 1350,
+       "face": "up"
+      },
+      {
+       "x": 360,
+       "feet": 228,
+       "pause_ms": 600,
+       "face": "right"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_sidepart_goldbrown_light_teal",
+     "size": 1.0,
+     "speed": 21.3,
+     "start_offset_ms": 4500,
+     "mode": "waypoints",
+     "points": [
+      {
+       "x": 240,
+       "feet": 246,
+       "pause_ms": 900,
+       "face": "left"
+      },
+      {
+       "x": 396,
+       "feet": 246,
+       "pause_ms": 1200,
+       "face": "right"
+      },
+      {
+       "x": 318,
+       "feet": 222,
+       "pause_ms": 750,
+       "face": "up"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_curly_black_tan_grey",
+     "size": 1.0,
+     "speed": 18.7,
+     "start_offset_ms": 1125,
+     "mode": "waypoints",
+     "points": [
+      {
+       "x": 244,
+       "feet": 232,
+       "pause_ms": 2550,
+       "face": "left"
+      },
+      {
+       "x": 300,
+       "feet": 214,
+       "pause_ms": 750,
+       "face": "up"
+      },
+      {
+       "x": 330,
+       "feet": 252,
+       "pause_ms": 900,
+       "face": "down"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_long_auburn_light_medium_black",
+     "size": 1.0,
+     "speed": 18.7,
+     "start_offset_ms": 6000,
+     "mode": "waypoints",
+     "points": [
+      {
+       "x": 380,
+       "feet": 226,
+       "pause_ms": 2100,
+       "face": "right"
+      },
+      {
+       "x": 300,
+       "feet": 226,
+       "pause_ms": 750,
+       "face": "left"
+      },
+      {
+       "x": 270,
+       "feet": 214,
+       "pause_ms": 1500,
+       "face": "left"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_hijab_none_deep_navy",
+     "size": 1.0,
+     "speed": 20.0,
+     "start_offset_ms": 3375,
+     "mode": "waypoints",
+     "points": [
+      {
+       "x": 336,
+       "feet": 204,
+       "pause_ms": 750,
+       "face": "down"
+      },
+      {
+       "x": 352,
+       "feet": 250,
+       "pause_ms": 1350,
+       "face": "right"
+      },
+      {
+       "x": 300,
+       "feet": 244,
+       "pause_ms": 750,
+       "face": "left"
+      }
+     ]
+    }
+   ],
+   "idlers": [
+    {
+     "sheet": "npc_passerby_p07",
+     "x": 262,
+     "feet": 220,
+     "start_frame": 2
+    },
+    {
+     "sheet": "npc_passerby_p08",
+     "x": 366,
+     "feet": 226,
+     "start_frame": 1
+    }
+   ],
+   "npcs": [
+    {
+     "sprite": "npc_bj_couplet_vendor",
+     "x": 214,
+     "feet": 268,
+     "bubble": true,
+     "click": [
+      194,
+      200,
+      40,
+      68
+     ],
+     "stop": "couplets"
+    }
+   ],
+   "stops": {
+    "couplets": {
+     "player": [
+      264,
+      282
+     ],
+     "player_face": 5,
+     "mimi": [
+      318,
+      286
+     ],
+     "mimi_face": 0
+    }
+   },
+   "keep_clear": [
+    {
+     "x": 264,
+     "feet": 282,
+     "r": 30
+    },
+    {
+     "x": 318,
+     "feet": 286,
+     "r": 30
+    }
+   ]
+  },
+  {
+   "id": "bj3_fengtai",
+   "bg": "scenes/scene_bj3_fengtai_bg.png",
+   "tint": "#FFECD6",
+   "horizon": 195,
+   "scale_rule": "scale(feet) = 3 * (feet - 195) / (356 - 195)",
+   "origin": [
+    0.5,
+    0.958
+   ],
+   "start": {
+    "player": {
+     "x": 330,
+     "feet": 356,
+     "frame": 13
+    },
+    "mimi": {
+     "x": 430,
+     "feet": 350,
+     "frame": 0
+    }
+   },
+   "floor_polygon": [
+    [
+     0,
+     300
+    ],
+    [
+     20,
+     293
+    ],
+    [
+     185,
+     253
+    ],
+    [
+     230,
+     235
+    ],
+    [
+     290,
+     205
+    ],
+    [
+     350,
+     205
+    ],
+    [
+     440,
+     235
+    ],
+    [
+     480,
+     260
+    ],
+    [
+     520,
+     296
+    ],
+    [
+     555,
+     318
+    ],
+    [
+     600,
+     330
+    ],
+    [
+     640,
+     330
+    ],
+    [
+     640,
+     360
+    ],
+    [
+     0,
+     360
+    ]
+   ],
+   "walkers": [
+    {
+     "sheet": "crowd_short_black_medium_wine",
+     "size": 1.0,
+     "speed": 21.3,
+     "start_offset_ms": 0,
+     "mode": "loop",
+     "from": {
+      "x": 296,
+      "feet": 236
+     },
+     "to": {
+      "x": 450,
+      "feet": 256
+     },
+     "pause_ms": 0,
+     "fade_ends": true
+    },
+    {
+     "sheet": "crowd_long_goldbrown_light_olive",
+     "size": 1.0,
+     "speed": 21.3,
+     "start_offset_ms": 3750,
+     "mode": "loop",
+     "from": {
+      "x": 318,
+      "feet": 262
+     },
+     "to": {
+      "x": 476,
+      "feet": 272
+     },
+     "pause_ms": 0,
+     "fade_ends": true
+    },
+    {
+     "sheet": "crowd_buzz_goldbrown_light_medium_black",
+     "size": 1.0,
+     "speed": 17.3,
+     "start_offset_ms": 2250,
+     "mode": "waypoints",
+     "points": [
+      {
+       "x": 322,
+       "feet": 208,
+       "pause_ms": 1800,
+       "face": "down"
+      },
+      {
+       "x": 262,
+       "feet": 240,
+       "pause_ms": 2250,
+       "face": "left"
+      },
+      {
+       "x": 300,
+       "feet": 222,
+       "pause_ms": 750,
+       "face": "up"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_long_black_medium_navy",
+     "size": 1.0,
+     "speed": 13.3,
+     "start_offset_ms": 0,
+     "mode": "waypoints",
+     "points": [
+      {
+       "x": 54,
+       "feet": 302,
+       "pause_ms": 6000,
+       "face": "up"
+      },
+      {
+       "x": 54,
+       "feet": 302,
+       "pause_ms": 6000,
+       "face": "up"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_short_black_light_wine_old",
+     "size": 1.0,
+     "speed": 13.3,
+     "start_offset_ms": 0,
+     "mode": "waypoints",
+     "points": [
+      {
+       "x": 168,
+       "feet": 266,
+       "pause_ms": 6000,
+       "face": "left"
+      },
+      {
+       "x": 168,
+       "feet": 266,
+       "pause_ms": 6000,
+       "face": "left"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_sidepart_goldbrown_deep_cream",
+     "size": 1.0,
+     "speed": 13.3,
+     "start_offset_ms": 0,
+     "mode": "waypoints",
+     "points": [
+      {
+       "x": 196,
+       "feet": 260,
+       "pause_ms": 6000,
+       "face": "left"
+      },
+      {
+       "x": 196,
+       "feet": 260,
+       "pause_ms": 6000,
+       "face": "left"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_bun_darkbrown_deep_grey",
+     "size": 1.0,
+     "speed": 17.3,
+     "start_offset_ms": 0,
+     "mode": "waypoints",
+     "points": [
+      {
+       "x": 312,
+       "feet": 214,
+       "pause_ms": 1500,
+       "face": "down"
+      },
+      {
+       "x": 360,
+       "feet": 240,
+       "pause_ms": 2250,
+       "face": "right"
+      },
+      {
+       "x": 300,
+       "feet": 246,
+       "pause_ms": 1200,
+       "face": "left"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_curly_darkbrown_tan_mustard_kid",
+     "size": 0.82,
+     "speed": 17.3,
+     "start_offset_ms": 0,
+     "mode": "waypoints",
+     "points": [
+      {
+       "x": 325,
+       "feet": 217,
+       "pause_ms": 1500,
+       "face": "down"
+      },
+      {
+       "x": 373,
+       "feet": 243,
+       "pause_ms": 2250,
+       "face": "right"
+      },
+      {
+       "x": 313,
+       "feet": 249,
+       "pause_ms": 1200,
+       "face": "left"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_sidepart_black_tan_navy_old",
+     "size": 1.0,
+     "speed": 12.0,
+     "start_offset_ms": 2250,
+     "mode": "waypoints",
+     "points": [
+      {
+       "x": 250,
+       "feet": 226,
+       "pause_ms": 3000,
+       "face": "down"
+      },
+      {
+       "x": 232,
+       "feet": 246,
+       "pause_ms": 1500,
+       "face": "left"
+      },
+      {
+       "x": 276,
+       "feet": 236,
+       "pause_ms": 1050,
+       "face": "up"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_hijab_none_tan_teal_old",
+     "size": 1.0,
+     "speed": 12.0,
+     "start_offset_ms": 2250,
+     "mode": "waypoints",
+     "points": [
+      {
+       "x": 263,
+       "feet": 227,
+       "pause_ms": 3000,
+       "face": "down"
+      },
+      {
+       "x": 245,
+       "feet": 247,
+       "pause_ms": 1500,
+       "face": "left"
+      },
+      {
+       "x": 289,
+       "feet": 237,
+       "pause_ms": 1050,
+       "face": "up"
+      }
+     ]
+    }
+   ],
+   "idlers": [
+    {
+     "sheet": "npc_passerby_p06",
+     "x": 400,
+     "feet": 214,
+     "start_frame": 2
+    },
+    {
+     "sheet": "npc_passerby_p10",
+     "x": 268,
+     "feet": 212,
+     "start_frame": 0
+    }
+   ],
+   "npcs": [
+    {
+     "sprite": "npc_bj_window_clerk",
+     "x": 116,
+     "feet": 249,
+     "scale": 1.3,
+     "bubble": true,
+     "click": [
+      100,
+      188,
+      34,
+      44
+     ],
+     "stop": "window",
+     "behind_counter": {
+      "counter_polygon": [
+       [
+        0,
+        251
+       ],
+       [
+        185,
+        219
+       ],
+       [
+        187,
+        258
+       ],
+       [
+        0,
+        300
+       ]
+      ],
+      "glass_polygon": [
+       [
+        18,
+        158
+       ],
+       [
+        186,
+        172
+       ],
+       [
+        186,
+        220
+       ],
+       [
+        18,
+        250
+       ]
+      ],
+      "glass_alpha": 72,
+      "note": "画在背景上 → 再把背景里柜台多边形的像素盖回去（挡住下半身）→ 玻璃多边形的背景像素以 72/255 透明度叠在他身上"
+     }
+    },
+    {
+     "sprite": "npc_bj_ticket_helper",
+     "x": 548,
+     "feet": 314,
+     "bubble": true,
+     "click": [
+      528,
+      232,
+      40,
+      84
+     ],
+     "stop": "gate_check",
+     "note": "站在最后一台闸机和木检查台之间，脚底和检查台底边对齐"
+    }
+   ],
+   "stops": {
+    "window": {
+     "player": [
+      132,
+      278
+     ],
+     "player_face": 13,
+     "mimi": [
+      98,
+      286
+     ],
+     "mimi_face": 0,
+     "note": "路线 B（窗口买票）才需要"
+    },
+    "gate_check": {
+     "player": [
+      486,
+      308
+     ],
+     "player_face": 9,
+     "mimi": [
+      450,
+      312
+     ],
+     "mimi_face": 0
+    }
+   },
+   "keep_clear": [
+    {
+     "x": 132,
+     "feet": 278,
+     "r": 30
+    },
+    {
+     "x": 98,
+     "feet": 286,
+     "r": 30
+    },
+    {
+     "x": 486,
+     "feet": 308,
+     "r": 30
+    },
+    {
+     "x": 450,
+     "feet": 312,
+     "r": 30
+    }
+   ]
+  }
+ ],
+ "ui": {
+  "claim_temple_fair": {
+   "layer": "ui/claim_temple_fair.png",
+   "text": [
+    {
+     "text": "Claim check",
+     "x": 320,
+     "y": 52,
+     "size": 20,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Mimi's question",
+     "x": 332.0,
+     "y": 95.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "\"Beijing's temple fairs",
+     "x": 320.0,
+     "y": 146,
+     "size": 20,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "open before New Year.\"",
+     "x": 320.0,
+     "y": 170,
+     "size": 20,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Mimi is not sure either",
+     "x": 320.0,
+     "y": 198,
+     "size": 12,
+     "color": "#7A4224",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "True",
+     "x": 237,
+     "y": 252.0,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "False",
+     "x": 388,
+     "y": 252.0,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "lm",
+     "font": "latin"
+    }
+   ],
+   "mimi": {
+    "body": {
+     "file": "mimi_peek/mimi_peekL_curious_body.png",
+     "x": 15,
+     "y": 155,
+     "depth": "under the card"
+    },
+    "hooves": {
+     "file": "mimi_peek/mimi_peekL_curious_hooves.png",
+     "x": 15,
+     "y": 155,
+     "depth": "over the card"
+    }
+   }
+  },
+  "claim_train": {
+   "layer": "ui/claim_train.png",
+   "text": [
+    {
+     "text": "Claim check",
+     "x": 320,
+     "y": 52,
+     "size": 20,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "From your check list",
+     "x": 332.0,
+     "y": 95.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "\"You can only buy train",
+     "x": 320.0,
+     "y": 146,
+     "size": 20,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "tickets at the station.\"",
+     "x": 320.0,
+     "y": 170,
+     "size": 20,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Seen on #ChinaTravel",
+     "x": 320.0,
+     "y": 198,
+     "size": 12,
+     "color": "#7A4224",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "True",
+     "x": 237,
+     "y": 252.0,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "False",
+     "x": 388,
+     "y": 252.0,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "lm",
+     "font": "latin"
+    }
+   ],
+   "mimi": {
+    "body": {
+     "file": "mimi_peek/mimi_peekL_curious_body.png",
+     "x": 15,
+     "y": 155,
+     "depth": "under the card"
+    },
+    "hooves": {
+     "file": "mimi_peek/mimi_peekL_curious_hooves.png",
+     "x": 15,
+     "y": 155,
+     "depth": "over the card"
+    }
+   }
+  },
+  "service_bj_c1": {
+   "layer": "ui/service_bj_c1.png",
+   "text": [
+    {
+     "text": "Service card",
+     "x": 320,
+     "y": 25,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Buy train tickets",
+     "x": 278,
+     "y": 61,
+     "size": 20,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "with your passport",
+     "x": 278,
+     "y": 83,
+     "size": 20,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "1",
+     "x": 168,
+     "y": 123,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Sign up on 12306 with a passport.",
+     "x": 198,
+     "y": 123.5,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "2",
+     "x": 168,
+     "y": 161,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Wait for the ID check (about a day).",
+     "x": 198,
+     "y": 161.5,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "3",
+     "x": 168,
+     "y": 199,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Search, book and pay in the app.",
+     "x": 198,
+     "y": 199.5,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "4",
+     "x": 168,
+     "y": 237,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Show the same passport at the gate.",
+     "x": 198,
+     "y": 237.5,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Watch out!",
+     "x": 184,
+     "y": 284.0,
+     "size": 12,
+     "color": "#2A140C",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Verify 3+ days before you travel.",
+     "x": 268,
+     "y": 277,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Sold out? Try another train.",
+     "x": 268,
+     "y": 292,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Source: Beijing Daily, 2026-11-20;",
+     "x": 196,
+     "y": 316,
+     "size": 10,
+     "color": "#7A4224",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "tested by our team, Dec 2026",
+     "x": 196,
+     "y": 329,
+     "size": 10,
+     "color": "#7A4224",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Save to handbook",
+     "x": 444.0,
+     "y": 325.0,
+     "size": 12,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin"
+    }
+   ]
+  },
+  "service_bj_c2": {
+   "layer": "ui/service_bj_c2.png",
+   "text": [
+    {
+     "text": "Service card",
+     "x": 320,
+     "y": 25,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Temple fair dates:",
+     "x": 278,
+     "y": 61,
+     "size": 20,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "check each city",
+     "x": 278,
+     "y": 83,
+     "size": 20,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "1",
+     "x": 168,
+     "y": 134,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Fairs usually open on New Year's Day.",
+     "x": 198,
+     "y": 134.5,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "2",
+     "x": 168,
+     "y": 180,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Parks close for days to set up.",
+     "x": 198,
+     "y": 180.5,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "3",
+     "x": 168,
+     "y": 226,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Check each park's latest notice.",
+     "x": 198,
+     "y": 226.5,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Watch out!",
+     "x": 184,
+     "y": 284.0,
+     "size": 12,
+     "color": "#2A140C",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Arrived early? A New Year goods",
+     "x": 268,
+     "y": 277,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "market is a good plan B.",
+     "x": 268,
+     "y": 292,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Source: Ditan & Longtan park notices",
+     "x": 196,
+     "y": 316,
+     "size": 10,
+     "color": "#7A4224",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Last checked: Dec 2026",
+     "x": 196,
+     "y": 329,
+     "size": 10,
+     "color": "#7A4224",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Save to handbook",
+     "x": 444.0,
+     "y": 325.0,
+     "size": 12,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin"
+    }
+   ]
+  },
+  "station_select": {
+   "layer": "ui/station_select.png",
+   "text": [
+    {
+     "text": "Station entry",
+     "x": 321,
+     "y": 56,
+     "size": 20,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "ID, please!",
+     "x": 292,
+     "y": 109,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Passport",
+     "x": 235.0,
+     "y": 228,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Phone",
+     "x": 320.0,
+     "y": 228,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Bank card",
+     "x": 404.0,
+     "y": 228,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Select your ID and show it to the staff.",
+     "x": 320,
+     "y": 259,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Show",
+     "x": 336,
+     "y": 290,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin"
+    }
+   ]
+  },
+  "station_done": {
+   "layer": "ui/station_done.png",
+   "text": [
+    {
+     "text": "Station entry",
+     "x": 321,
+     "y": 56,
+     "size": 20,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "ID, please!",
+     "x": 292,
+     "y": 109,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Passport",
+     "x": 235.0,
+     "y": 228,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Phone",
+     "x": 320.0,
+     "y": 228,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Bank card",
+     "x": 404.0,
+     "y": 228,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Completed",
+     "x": 330,
+     "y": 306,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin"
+    }
+   ],
+   "stamp": {
+    "file": "ui/layers/stamp_checked.png",
+    "x": 382,
+    "y": 73,
+    "note": "\"CHECKED\" is part of the stamp art (an ink stamp, rotated 16°); pop in with a small scale bounce"
+   }
+  },
+  "lucky_fu_question": {
+   "layer": "ui/lucky_fu_question.png",
+   "text": [
+    {
+     "text": "福",
+     "x": 204,
+     "y": 180,
+     "size": 40,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "cjk",
+     "rotate": 180
+    },
+    {
+     "text": "Fortune upside down",
+     "x": 424,
+     "y": 150,
+     "size": 20,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Why?",
+     "x": 438,
+     "y": 216,
+     "size": 20,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin"
+    }
+   ]
+  },
+  "lucky_fu_reveal": {
+   "layer": "ui/lucky_fu_reveal.png",
+   "text": [
+    {
+     "text": "福",
+     "x": 204,
+     "y": 180,
+     "size": 40,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "cjk",
+     "rotate": 180
+    },
+    {
+     "text": "Fortune upside down",
+     "x": 424,
+     "y": 122,
+     "size": 16,
+     "color": "#7A4224",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "dào = upside down",
+     "x": 362,
+     "y": 156,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "倒",
+     "x": 350,
+     "y": 156,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "cjk",
+     "rotate": 0
+    },
+    {
+     "text": "dào = has arrived",
+     "x": 362,
+     "y": 176,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "到",
+     "x": 350,
+     "y": 176,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "cjk",
+     "rotate": 0
+    },
+    {
+     "text": "\"Fortune has arrived!\"",
+     "x": 424,
+     "y": 196,
+     "size": 16,
+     "color": "#8E3A1A",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Got it",
+     "x": 424,
+     "y": 245,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin"
+    }
+   ]
+  },
+  "notice_temple_fair": {
+   "layer": "ui/notice_temple_fair.png",
+   "text": [
+    {
+     "text": "公  告",
+     "x": 320,
+     "y": 73,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "cjk",
+     "rotate": 0,
+     "bold": true
+    },
+    {
+     "text": "春节文化庙会，拟于正月初一",
+     "x": 290,
+     "y": 124,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "cjk",
+     "rotate": 0
+    },
+    {
+     "text": "至初七举办，布展期间闭园。",
+     "x": 290,
+     "y": 148,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "cjk",
+     "rotate": 0
+    },
+    {
+     "text": "Spring Festival Cultural Temple Fair",
+     "x": 166,
+     "y": 194,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Scheduled for the first to seventh day",
+     "x": 166,
+     "y": 212,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "of the Lunar New Year.",
+     "x": 166,
+     "y": 230,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "The park will be closed during exhibition setup.",
+     "x": 166,
+     "y": 256,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    }
+   ]
+  },
+  "chapter_title": {
+   "layer": "ui/chapter_title.png",
+   "text": [
+    {
+     "text": "Chapter 2",
+     "x": 320,
+     "y": 44,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Beijing",
+     "x": 320,
+     "y": 99,
+     "size": 24,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Feb 2 · 26th of the 12th lunar month",
+     "x": 320,
+     "y": 160,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "3",
+     "x": 320,
+     "y": 240,
+     "size": 48,
+     "color": "#7A2818",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "days to New Year's Eve",
+     "x": 320,
+     "y": 298,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    }
+   ],
+   "note": "full-screen; date line and number change per chapter"
+  },
+  "hud_date_countdown": {
+   "layer": "ui/hud_date_countdown.png",
+   "text": [
+    {
+     "text": "Feb 2",
+     "x": 40,
+     "y": 25,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "3",
+     "x": 116,
+     "y": 25,
+     "size": 20,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin"
+    }
+   ],
+   "note": "stays in the top-left corner during play; the number = days to New Year's Eve"
+  },
+  "phrase_xiexie": {
+   "layer": "ui/phrase_xiexie.png",
+   "text": [
+    {
+     "text": "Phrase Card",
+     "x": 320,
+     "y": 70,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "谢谢",
+     "x": 316,
+     "y": 151,
+     "size": 36,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "cjk",
+     "rotate": 0
+    },
+    {
+     "text": "xièxie",
+     "x": 320,
+     "y": 216,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Thank you",
+     "x": 320,
+     "y": 247,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Play",
+     "x": 253,
+     "y": 287,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Got it",
+     "x": 413,
+     "y": 287,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "New phrase!",
+     "x": 500,
+     "y": 56,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    }
+   ],
+   "mimi": {
+    "body": {
+     "file": "ui/layers/mimi_happy_body_x1.5.png",
+     "x": 16,
+     "y": 118,
+     "depth": "under the card layer"
+    },
+    "hooves": {
+     "file": "ui/layers/mimi_happy_hooves_x1.5.png",
+     "x": 16,
+     "y": 118,
+     "depth": "over the card layer"
+    }
+   }
+  },
+  "lucky_fish_question": {
+   "layer": "ui/lucky_fish_question.png",
+   "text": [
+    {
+     "text": "Every year have fish",
+     "x": 424,
+     "y": 150,
+     "size": 20,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Why?",
+     "x": 438,
+     "y": 216,
+     "size": 20,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin"
+    }
+   ]
+  },
+  "lucky_fish_reveal": {
+   "layer": "ui/lucky_fish_reveal.png",
+   "text": [
+    {
+     "text": "Every year have fish",
+     "x": 424,
+     "y": 122,
+     "size": 16,
+     "color": "#7A4224",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "yú = fish",
+     "x": 362,
+     "y": 156,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "鱼",
+     "x": 350,
+     "y": 156,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "cjk"
+    },
+    {
+     "text": "yú = more than enough",
+     "x": 362,
+     "y": 176,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "余",
+     "x": 350,
+     "y": 176,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "cjk"
+    },
+    {
+     "text": "\"Plenty every year!\"",
+     "x": 424,
+     "y": 204,
+     "size": 16,
+     "color": "#8E3A1A",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Got it",
+     "x": 424,
+     "y": 251,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin"
+    }
+   ]
+  },
+  "reveal_but": {
+   "layer": "ui/reveal_but.png",
+   "text": [
+    {
+     "text": "A post says: foreigners can only buy train",
+     "x": 87,
+     "y": 94,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "tickets at the station window.",
+     "x": 87,
+     "y": 114,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "You guessed right!",
+     "x": 109,
+     "y": 148,
+     "size": 16,
+     "color": "#3A5E38",
+     "anchor": "lm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "Foreigners can buy train tickets online with a passport",
+     "x": 87,
+     "y": 192,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "(e.g. on 12306), or at the station window.",
+     "x": 87,
+     "y": 210,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Tip: verify your passport on 12306",
+     "x": 125,
+     "y": 246,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "before your trip.",
+     "x": 125,
+     "y": 261,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Source: 12306 official website",
+     "x": 87,
+     "y": 299,
+     "size": 12,
+     "color": "#7A5A42",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Continue",
+     "x": 385.0,
+     "y": 301.0,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    }
+   ],
+   "mimi": {
+    "body": {
+     "file": "mimi_peek/mimi_peekR_wink_body.png",
+     "x": 474,
+     "y": 189,
+     "depth": "under the card"
+    },
+    "hooves": {
+     "file": "mimi_peek/mimi_peekR_wink_hooves.png",
+     "x": 474,
+     "y": 189,
+     "depth": "over the card"
+    }
+   },
+   "card_rect": [
+    51,
+    30,
+    432,
+    312
+   ],
+   "note": "Card height follows the content (see README). Stamp, ribbon, tick/cross and the tip box are baked into the layer. Placeholder wording: final text comes from the script."
+  },
+  "reveal_false": {
+   "layer": "ui/reveal_false.png",
+   "text": [
+    {
+     "text": "A post says: Beijing's temple fairs",
+     "x": 87,
+     "y": 146,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "open before New Year.",
+     "x": 87,
+     "y": 166,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "Not quite!",
+     "x": 109,
+     "y": 200,
+     "size": 16,
+     "color": "#A0461F",
+     "anchor": "lm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "Continue",
+     "x": 385.0,
+     "y": 249.0,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    }
+   ],
+   "mimi": {
+    "body": {
+     "file": "mimi_peek/mimi_peekR_deadpan_body.png",
+     "x": 474,
+     "y": 137,
+     "depth": "under the card"
+    },
+    "hooves": {
+     "file": "mimi_peek/mimi_peekR_deadpan_hooves.png",
+     "x": 474,
+     "y": 137,
+     "depth": "over the card"
+    }
+   },
+   "card_rect": [
+    51,
+    82,
+    432,
+    208
+   ],
+   "note": "Card height follows the content (see README). Stamp, ribbon, tick/cross and the tip box are baked into the layer. Placeholder wording: final text comes from the script."
+  },
+  "reveal_true": {
+   "layer": "ui/reveal_true.png",
+   "text": [
+    {
+     "text": "A post says: you can buy train tickets",
+     "x": 87,
+     "y": 146,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "on 12306 with a passport.",
+     "x": 87,
+     "y": 166,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "lm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "You guessed right!",
+     "x": 109,
+     "y": 200,
+     "size": 16,
+     "color": "#3A5E38",
+     "anchor": "lm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "Continue",
+     "x": 385.0,
+     "y": 249.0,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    }
+   ],
+   "mimi": {
+    "body": {
+     "file": "mimi_peek/mimi_peekR_wink_body.png",
+     "x": 474,
+     "y": 137,
+     "depth": "under the card"
+    },
+    "hooves": {
+     "file": "mimi_peek/mimi_peekR_wink_hooves.png",
+     "x": 474,
+     "y": 137,
+     "depth": "over the card"
+    }
+   },
+   "card_rect": [
+    51,
+    82,
+    432,
+    208
+   ],
+   "note": "Card height follows the content (see README). Stamp, ribbon, tick/cross and the tip box are baked into the layer. Placeholder wording: final text comes from the script."
+  },
+  "news_flash": {
+   "layer": "ui/news_flash.png",
+   "text": [
+    {
+     "text": "Beijing: #2 in inbound",
+     "x": 320,
+     "y": 178,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "travel bookings, Spring Festival 2026.",
+     "x": 320,
+     "y": 198,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "Source: Qunar booking data · as of 2026",
+     "x": 320,
+     "y": 238,
+     "size": 12,
+     "color": "#7A5A42",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Got it",
+     "x": 432,
+     "y": 267,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    }
+   ],
+   "note": "\"#2\", the NEWS tag, the knot and the newspaper are baked into the layer (Noto Sans CJK Black, hard edges). Other cities need their own layer (other number)."
+  },
+  "badge_collected": {
+   "layer": "ui/badge_collected.png",
+   "text": [
+    {
+     "text": "Beijing badge collected!",
+     "x": 320,
+     "y": 54,
+     "size": 20,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "2 / 4",
+     "x": 436,
+     "y": 226,
+     "size": 16,
+     "color": "#4A2414",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "Got it",
+     "x": 320,
+     "y": 285,
+     "size": 20,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    }
+   ],
+   "mimi": {
+    "body": {
+     "file": "ui/layers/mimi_happy_body_mirrored.png",
+     "x": 494,
+     "y": 150,
+     "depth": "under the card"
+    },
+    "hooves": {
+     "file": "ui/layers/mimi_happy_hooves_mirrored.png",
+     "x": 494,
+     "y": 150,
+     "depth": "over the card"
+    }
+   },
+   "badge_big": {
+    "x": 272,
+    "y": 88,
+    "scale": 3,
+    "file": "badges/badge_{city}.png (x3, NEAREST)"
+   },
+   "badge_row": [
+    {
+     "city": "shanghai",
+     "x": 186,
+     "y": 202,
+     "size": 48,
+     "file": "badges/badge_shanghai.png when collected, badges/badge_shanghai_locked.png when not (both drawn at 48x48 = x1.5 NEAREST)"
+    },
+    {
+     "city": "beijing",
+     "x": 244,
+     "y": 202,
+     "size": 48,
+     "file": "badges/badge_beijing.png when collected, badges/badge_beijing_locked.png when not (both drawn at 48x48 = x1.5 NEAREST)"
+    },
+    {
+     "city": "chengdu",
+     "x": 302,
+     "y": 202,
+     "size": 48,
+     "file": "badges/badge_chengdu.png when collected, badges/badge_chengdu_locked.png when not (both drawn at 48x48 = x1.5 NEAREST)"
+    },
+    {
+     "city": "chaoshan",
+     "x": 360,
+     "y": 202,
+     "size": 48,
+     "file": "badges/badge_chaoshan.png when collected, badges/badge_chaoshan_locked.png when not (both drawn at 48x48 = x1.5 NEAREST)"
+    }
+   ]
+  },
+  "signup_form": {
+   "layer": "ui/phone/signup_form.png",
+   "text": [
+    {
+     "text": "Sign up 注册",
+     "x": 164,
+     "y": 60,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "cjk",
+     "bold": true
+    },
+    {
+     "text": "Passenger info",
+     "x": 164,
+     "y": 88,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "Document type",
+     "x": 40,
+     "y": 102,
+     "size": 10,
+     "color": "#7A4224",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Passport",
+     "x": 44,
+     "y": 117.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Nationality",
+     "x": 40,
+     "y": 134,
+     "size": 10,
+     "color": "#7A4224",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Surname (as in passport)",
+     "x": 40,
+     "y": 166,
+     "size": 10,
+     "color": "#7A4224",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Given names (as in passport)",
+     "x": 40,
+     "y": 198,
+     "size": 10,
+     "color": "#7A4224",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Passport no.",
+     "x": 40,
+     "y": 230,
+     "size": 10,
+     "color": "#7A4224",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "E••••••••",
+     "x": 44,
+     "y": 245.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Date of birth",
+     "x": 40,
+     "y": 262,
+     "size": 10,
+     "color": "#7A4224",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Names must match your passport exactly.",
+     "x": 164,
+     "y": 294,
+     "size": 10,
+     "color": "#7A4224",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Verify",
+     "x": 164.0,
+     "y": 313.0,
+     "size": 12,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    }
+   ],
+   "phone": {
+    "x": 24,
+    "y": 4,
+    "size": [
+     280,
+     352
+    ],
+    "map_dim": "#180E0A @ 0.59 behind the phone (same as 12306 v2)"
+   }
+  },
+  "signup_fail": {
+   "layer": "ui/phone/signup_fail.png",
+   "text": [
+    {
+     "text": "Sign up 注册",
+     "x": 164,
+     "y": 60,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "cjk",
+     "bold": true
+    },
+    {
+     "text": "Passenger info",
+     "x": 164,
+     "y": 88,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "Verification failed.",
+     "x": 62,
+     "y": 105,
+     "size": 10,
+     "color": "#3B1E14",
+     "anchor": "lm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "Name doesn't match passport.",
+     "x": 62,
+     "y": 116,
+     "size": 10,
+     "color": "#3B1E14",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Document type",
+     "x": 40,
+     "y": 132,
+     "size": 10,
+     "color": "#7A4224",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Passport",
+     "x": 44,
+     "y": 146.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Nationality",
+     "x": 40,
+     "y": 161,
+     "size": 10,
+     "color": "#7A4224",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Surname (as in passport)",
+     "x": 40,
+     "y": 190,
+     "size": 10,
+     "color": "#7A4224",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Given names (as in passport)",
+     "x": 40,
+     "y": 219,
+     "size": 10,
+     "color": "#7A4224",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Passport no.",
+     "x": 40,
+     "y": 248,
+     "size": 10,
+     "color": "#7A4224",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "E••••••••",
+     "x": 44,
+     "y": 262.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Date of birth",
+     "x": 40,
+     "y": 277,
+     "size": 10,
+     "color": "#7A4224",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Verify",
+     "x": 164.0,
+     "y": 313.0,
+     "size": 12,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    }
+   ],
+   "phone": {
+    "x": 24,
+    "y": 4,
+    "size": [
+     280,
+     352
+    ],
+    "map_dim": "#180E0A @ 0.59 behind the phone (same as 12306 v2)"
+   }
+  },
+  "signup_ok": {
+   "layer": "ui/phone/signup_ok.png",
+   "text": [
+    {
+     "text": "Sign up 注册",
+     "x": 164,
+     "y": 60,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "cjk",
+     "bold": true
+    },
+    {
+     "text": "Passport verified",
+     "x": 164,
+     "y": 230,
+     "size": 24,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "You can now buy tickets.",
+     "x": 164,
+     "y": 254,
+     "size": 12,
+     "color": "#7A4224",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Continue",
+     "x": 164.0,
+     "y": 297.0,
+     "size": 12,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    }
+   ],
+   "phone": {
+    "x": 24,
+    "y": 4,
+    "size": [
+     280,
+     352
+    ],
+    "map_dim": "#180E0A @ 0.59 behind the phone (same as 12306 v2)"
+   }
+  },
+  "pay_scan": {
+   "layer": "ui/phone/pay_scan.png",
+   "text": [
+    {
+     "text": "Scan 扫一扫",
+     "x": 164,
+     "y": 60,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "cjk",
+     "bold": true
+    },
+    {
+     "text": "Scan the shop's QR code",
+     "x": 164,
+     "y": 310,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin"
+    }
+   ],
+   "phone": {
+    "x": 24,
+    "y": 4,
+    "size": [
+     280,
+     352
+    ],
+    "map_dim": "#180E0A @ 0.59 behind the phone (same as 12306 v2)"
+   }
+  },
+  "pay_pay": {
+   "layer": "ui/phone/pay_pay.png",
+   "text": [
+    {
+     "text": "Pay 付款",
+     "x": 164,
+     "y": 60,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "cjk",
+     "bold": true
+    },
+    {
+     "text": "福",
+     "x": 235,
+     "y": 105,
+     "size": 12,
+     "color": "#FFF6E0",
+     "anchor": "mm",
+     "font": "cjk",
+     "bold": true
+    },
+    {
+     "text": "New Year Couplets",
+     "x": 164,
+     "y": 151,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "¥ 30.00",
+     "x": 164,
+     "y": 181,
+     "size": 24,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "1",
+     "x": 84.0,
+     "y": 214.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "2",
+     "x": 164.0,
+     "y": 214.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "3",
+     "x": 244.0,
+     "y": 214.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "4",
+     "x": 84.0,
+     "y": 239.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "5",
+     "x": 164.0,
+     "y": 239.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "6",
+     "x": 244.0,
+     "y": 239.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "7",
+     "x": 84.0,
+     "y": 264.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "8",
+     "x": 164.0,
+     "y": 264.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "9",
+     "x": 244.0,
+     "y": 264.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "0",
+     "x": 164.0,
+     "y": 289.0,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "Pay",
+     "x": 164.0,
+     "y": 313.0,
+     "size": 12,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    }
+   ],
+   "phone": {
+    "x": 24,
+    "y": 4,
+    "size": [
+     280,
+     352
+    ],
+    "map_dim": "#180E0A @ 0.59 behind the phone (same as 12306 v2)"
+   },
+   "note": "Avatar = the stall NPC sprite, frame 0, ID-photo crop (same as the station screen). Shanghai store: swap avatar + name + amount."
+  },
+  "pay_confirm": {
+   "layer": "ui/phone/pay_confirm.png",
+   "text": [
+    {
+     "text": "¥30.00",
+     "x": 164,
+     "y": 224,
+     "size": 20,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "Bank card ••88",
+     "x": 78,
+     "y": 253,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "lm",
+     "font": "latin"
+    },
+    {
+     "text": "Confirm payment",
+     "x": 164.0,
+     "y": 290.0,
+     "size": 12,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "New Year Couplets",
+     "x": 164,
+     "y": 151,
+     "size": 12,
+     "color": "#6E5A48",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "¥ 30.00",
+     "x": 164,
+     "y": 181,
+     "size": 24,
+     "color": "#6E5A48",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "Pay 付款",
+     "x": 164,
+     "y": 60,
+     "size": 12,
+     "color": "#6E5A48",
+     "anchor": "mm",
+     "font": "cjk",
+     "bold": true
+    }
+   ],
+   "phone": {
+    "x": 24,
+    "y": 4,
+    "size": [
+     280,
+     352
+    ],
+    "map_dim": "#180E0A @ 0.59 behind the phone (same as 12306 v2)"
+   },
+   "note": "Screen above the sheet is dimmed (#28160C @ 150/255); the greyed texts are listed with their dim colour."
+  },
+  "pay_paid": {
+   "layer": "ui/phone/pay_paid.png",
+   "text": [
+    {
+     "text": "Paid 支付成功",
+     "x": 164,
+     "y": 60,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "cjk",
+     "bold": true
+    },
+    {
+     "text": "¥30.00",
+     "x": 164,
+     "y": 228,
+     "size": 24,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    },
+    {
+     "text": "Paid to New Year Couplets",
+     "x": 164,
+     "y": 252,
+     "size": 12,
+     "color": "#3B1E14",
+     "anchor": "mm",
+     "font": "latin"
+    },
+    {
+     "text": "Done",
+     "x": 164.0,
+     "y": 297.0,
+     "size": 12,
+     "color": "#FCEBC8",
+     "anchor": "mm",
+     "font": "latin",
+     "bold": true
+    }
+   ],
+   "phone": {
+    "x": 24,
+    "y": 4,
+    "size": [
+     280,
+     352
+    ],
+    "map_dim": "#180E0A @ 0.59 behind the phone (same as 12306 v2)"
+   }
+  }
+ },
+ "dialog": {
+  "bottom_box": {
+   "file": "ui/layers/dialog_box_bottom.png",
+   "rect": [
+    40,
+    290,
+    560,
+    64
+   ],
+   "lines": 2,
+   "text": {
+    "x": "box_x + 94",
+    "y": "box_y + 24 + 20*i",
+    "size": 16,
+    "color": "#4A2414"
+   },
+   "next_arrow": {
+    "file": "ui/layers/dialog_next.png",
+    "x": "box_x + box_w - 76",
+    "y": "box_y + box_h - 18",
+    "note": "only when there are no choices; bob 1 px"
+   }
+  },
+  "right_box": {
+   "file": "ui/layers/dialog_box_right.png",
+   "rect": [
+    314,
+    282,
+    322,
+    70
+   ],
+   "use": "next to the open phone (12306 / pay)",
+   "lines": 2,
+   "text": {
+    "x": "box_x + 94",
+    "y": "box_y + 30 + 16*i",
+    "size": 12,
+    "color": "#4A2414"
+   },
+   "next_arrow": {
+    "x": "box_x + box_w - 30",
+    "y": "box_y + box_h - 18"
+   }
+  },
+  "portrait": {
+   "files": "portraits/portrait_{name}_{expr}.png",
+   "x": "centred in an 80 px column starting at box_x + 4",
+   "y": "bottom = box_y + box_h - 2 (stands on the outermost dark line, covers the gold lines)",
+   "scale": 1
+  },
+  "name_plate": {
+   "file": "ui/layers/name_plate_9slice.png",
+   "slice": 6,
+   "w": "max(96, 6*len(name) + 28)",
+   "h": 22,
+   "x": "portrait right edge + 2",
+   "y": "box_y - 10",
+   "text": {
+    "size": 12,
+    "color": "#FCEBC8",
+    "bold": true,
+    "anchor": "mm"
+   }
+  },
+  "choices": {
+   "on": "ui/layers/choice_btn_on.png",
+   "off": "ui/layers/choice_btn_off.png",
+   "size": [
+    176,
+    30
+   ],
+   "x": 410,
+   "y": "box_y - 12 - (n - i) * 36",
+   "text": {
+    "size": 12,
+    "color": "#4A2414",
+    "anchor": "mm"
+   }
+  }
+ },
+ "bonk": {
+  "phone_layer": "ui/phone/signup_fail.png",
+  "phone_motion": "rotate the whole phone container 5° (counter-clockwise) around its centre, then shake x ±3 px for 300 ms, settle back to 0° over 400 ms",
+  "burst": {
+   "file": "fx/bonk_burst.png",
+   "x": 236,
+   "y": 18,
+   "anim": "scale 0 → 1.15 → 1 in 200 ms, stay 1.5 s, fade 300 ms"
+  },
+  "stars": [
+   {
+    "file": "fx/bonk_star.png",
+    "x": 96,
+    "y": 4
+   },
+   {
+    "file": "fx/bonk_star.png",
+    "x": 134,
+    "y": 1
+   }
+  ],
+  "stars_anim": "circle around (x+6, y+6) radius 3 px, 1 turn per 600 ms, opposite phases",
+  "motion_lines": {
+   "file": "fx/bonk_motion_lines.png",
+   "x": 0,
+   "y": 0,
+   "anim": "blink twice (100 ms on / 100 ms off) while the phone shakes"
+  },
+  "dialog": {
+   "box": "right_box",
+   "portrait": "portraits/portrait_mimi_bonk.png",
+   "line": "bj-23",
+   "text": [
+    "Bonk! Your name has to match",
+    "your passport exactly."
+   ]
+  },
+  "when": "bj-22 → player presses Verify with a wrong name → signup_fail + BONK; second wrong try: highlight the name fields only (no bonk)"
+ },
+ "portraits": {
+  "bj_couplet_vendor": [
+   "portraits/portrait_bj_couplet_vendor_smile.png",
+   "portraits/portrait_bj_couplet_vendor_laugh.png",
+   "portraits/portrait_bj_couplet_vendor_surprised.png"
+  ],
+  "bj_tanghulu_vendor": [
+   "portraits/portrait_bj_tanghulu_vendor_smile.png",
+   "portraits/portrait_bj_tanghulu_vendor_laugh.png",
+   "portraits/portrait_bj_tanghulu_vendor_surprised.png"
+  ],
+  "bj_window_clerk": [
+   "portraits/portrait_bj_window_clerk_smile.png",
+   "portraits/portrait_bj_window_clerk_laugh.png",
+   "portraits/portrait_bj_window_clerk_surprised.png"
+  ],
+  "bj_ticket_helper": [
+   "portraits/portrait_bj_ticket_helper_smile.png",
+   "portraits/portrait_bj_ticket_helper_laugh.png",
+   "portraits/portrait_bj_ticket_helper_surprised.png"
+  ],
+  "mimi": [
+   "portraits/portrait_mimi_smile.png",
+   "portraits/portrait_mimi_surprised.png",
+   "portraits/portrait_mimi_worried.png",
+   "portraits/portrait_mimi_bonk.png",
+   "portraits/portrait_mimi_deadpan.png",
+   "portraits/portrait_mimi_wink.png"
+  ]
+ }
+}

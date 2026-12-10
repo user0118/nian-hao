@@ -1,0 +1,110 @@
+{
+ "size": [
+  960,
+  576
+ ],
+ "tile": 32,
+ "note": "Shantou old street (qilou arcade), New Year's Eve afternoon. '#' blocked, '.' walkable. Daytime: no tint. bg depth 0, characters y-sorted, fg depth 10 (lantern string, kumquat tops, sidewalk props).",
+ "grid": [
+  "##############################",
+  "##############################",
+  "##############################",
+  "##############################",
+  "##############################",
+  "##############################",
+  "##############################",
+  "##############################",
+  "##############################",
+  "#.##......##......##......##..",
+  "#.######..##....######...###..",
+  "##############..######...#####",
+  "..............................",
+  "..............................",
+  "..............................",
+  "..............................",
+  "###########.#.##.#..#....####.",
+  "##############################"
+ ],
+ "player_spawn": {
+  "x": 40,
+  "y": 440
+ },
+ "triggers": [
+  {
+   "id": "cs_restaurant_order",
+   "x": 176,
+   "y": 384,
+   "w": 64,
+   "h": 32,
+   "note": "scan-to-order UI"
+  },
+  {
+   "id": "cs_guesthouse_door",
+   "x": 738,
+   "y": 320,
+   "w": 64,
+   "h": 32,
+   "note": "Mimi sees the couplets -> firecracker question; enter guesthouse interior"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "npc_cs_restaurant_owner",
+   "x": 262,
+   "y": 334,
+   "role": "restaurant (scan-to-order lunch)"
+  },
+  {
+   "id": "npc_cs_driver",
+   "x": 72,
+   "y": 430,
+   "role": "drops the player off"
+  }
+ ],
+ "crowd": [
+  {
+   "id": "npc_passerby_p02",
+   "x": 330,
+   "y": 428
+  },
+  {
+   "id": "npc_passerby_p06",
+   "x": 362,
+   "y": 436
+  },
+  {
+   "id": "npc_passerby_p04",
+   "x": 760,
+   "y": 430
+  },
+  {
+   "id": "npc_kid_pinwheel",
+   "x": 788,
+   "y": 440
+  },
+  {
+   "id": "npc_passerby_p08",
+   "x": 814,
+   "y": 432
+  },
+  {
+   "id": "npc_passerby_p10",
+   "x": 560,
+   "y": 404
+  },
+  {
+   "id": "npc_xa_passerby_scarf",
+   "x": 300,
+   "y": 470
+  },
+  {
+   "id": "npc_passerby_p12",
+   "x": 470,
+   "y": 340
+  }
+ ],
+ "layers": {
+  "bg": "cs_street_bg.png",
+  "fg": "cs_street_fg.png"
+ }
+}

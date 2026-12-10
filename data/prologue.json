@@ -1,0 +1,90 @@
+{
+  "city": "prologue",
+  "_说明": "序章（负责人 A）：刷手机（src/reels.js，不在这个文件里）→ 吸入视频 → 捏人 → 前测 → 机舱（这里）→ 入境卡 → 生肖卡 → 上海边检。机舱的坐标和图在 assets/prologue_v1/。标 \"_占位\" 的台词是 B 的占位或 A 先写的，等 C 定稿（广播、空乘台词、咩咩第一次出场）。",
+  "npcs": [
+    {
+      "id": "attendant",
+      "name": {
+        "en": "Cabin Attendant",
+        "zh": "空乘"
+      },
+      "portrait": "pr_cabin_attendant"
+    }
+  ],
+  "zones": {
+    "pr-cabin": {
+      "_说明": "机舱：醒来 → 广播 → 空乘走过来 → 对话 → 入境卡 → 生肖卡 → 上海",
+      "cabin": true,
+      "enter": "pr-cabin"
+    }
+  },
+  "dialogues": {
+    "pr-cabin": [
+      {
+        "announce": {
+          "en": "Ladies and gentlemen, we will land in Shanghai shortly.",
+          "zh": "女士们，先生们，我们即将降落上海。"
+        },
+        "_占位": true
+      },
+      {
+        "attendant": true
+      },
+      {
+        "speaker": "attendant",
+        "text": {
+          "en": "Good morning! We'll be landing in Shanghai in about 30 minutes.",
+          "zh": "早上好！我们大约 30 分钟后降落上海。"
+        },
+        "_占位": true
+      },
+      {
+        "speaker": "attendant",
+        "text": {
+          "en": "Here is your arrival card. Please fill it in before we land.",
+          "zh": "这是您的入境卡，请在降落前填好。"
+        },
+        "_占位": true
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Psst! Remember me from your dream? Let's fill in that card together. Baa.",
+          "zh": "嘘！还记得梦里的我吗？我们一起把卡填好吧。咩。"
+        },
+        "face": "happy",
+        "_占位": true
+      },
+      {
+        "arrival": true
+      },
+      {
+        "zodiacCard": true
+      },
+      {
+        "if": "benming",
+        "speaker": "mimi",
+        "text": {
+          "en": "2027 is the Year of the Sheep, and it's your zodiac year! Lucky you. Baa.",
+          "zh": "2027 是羊年，正好是你的本命年！运气真好。咩。"
+        },
+        "face": "wink",
+        "_占位": true
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "Nice to meet you properly, {name}! Next stop: Shanghai. Baa.",
+          "zh": "正式认识一下，{name}！下一站：上海。咩。"
+        },
+        "face": "smile",
+        "_占位": true
+      },
+      {
+        "goto": "sh-border"
+      }
+    ]
+  },
+  "quizzes": {},
+  "cards": {}
+}

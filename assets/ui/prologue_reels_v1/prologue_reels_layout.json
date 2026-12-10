@@ -1,0 +1,84 @@
+{
+  "note": "Prologue #ChinaTravel reels (phone held in first person). Game pixels on the 640x360 canvas. Screen coordinates have their origin at the phone screen's top-left (canvas 220,12). Text is written by code in Fusion Pixel (12 px; 10 / 8 px small; 24 px = 12 px at 2x). Art has no text. No setScale.",
+  "layers_on_canvas": [
+    { "file": "room_bg.png", "pos": [0, 0], "depth": 0 },
+    { "file": "hand_back_<tone>.png", "pos": [0, 0], "depth": 1, "note": "fingertips peeking out behind the phone's left edge" },
+    { "file": "<screen container>", "pos": [220, 12], "size": [200, 336], "depth": 2, "mask": "rounded rect radius 10" },
+    { "file": "phone_body.png", "pos": [212, 4], "size": [216, 352], "depth": 3, "note": "screen hole is transparent" },
+    { "file": "hand_front_<tone>.png", "pos": [0, 0], "depth": 4, "note": "thumb, palm and sleeve over the phone" }
+  ],
+  "hand_tone": "use the player's chosen skin tone if known; in the prologue the avatar is not created yet, so use 'medium'. Tones: light, light_medium, medium, tan, deep (same names as player_pack)",
+  "palette": {
+    "bar": "#40332E", "cream": "#F1E8D8", "muted_tab": "#B2A48E", "tag_blue": "#A6B8BC", "gold": "#D5AE72",
+    "row_text": "#40332E", "count_shadow": "#1E1814",
+    "contrast": { "cream/bar": 10.0, "muted_tab/bar": 5.0, "tags/caption shade": 7.7, "row_text/row": 10.7, "cream/red button": 4.9, "cream/green header": 6.8 }
+  },
+
+  "reel_screen": {
+    "video": { "file": "reels/reel_XX_*.png", "pos": [0, 36], "size": [200, 268], "note": "subjects sit in the upper ~200 px; caption covers the bottom" },
+    "chrome": { "file": "reels_chrome.png", "pos": [0, 0], "size": [200, 336], "note": "top bar, notch, status icons, For You underline, search icon, caption shade, progress bar, bottom nav; video area transparent" },
+    "time": { "x": 12, "y": 3, "px": 10, "text": "9:41", "color": "cream" },
+    "tab_following": { "x_center": 70, "y": 18, "px": 12, "text": "Following", "color": "muted_tab" },
+    "tab_for_you": { "x_center": 128, "y": 18, "px": 12, "text": "For You", "color": "cream" },
+    "right_column": {
+      "author_avatar_24": { "sheet": "avatar_sheet_24_plus.png", "frame": [24, 28], "frames": 6, "pos": [170, 112] },
+      "heart": { "file": "icon_heart.png / icon_heart_filled.png", "pos": [174, 150], "count": { "x_center": 182, "y": 165, "px": 8 } },
+      "comment": { "file": "icon_comment.png", "pos": [174, 182], "count": { "x_center": 182, "y": 197, "px": 8 } },
+      "share": { "file": "icon_share.png", "pos": [174, 214], "count": { "x_center": 182, "y": 229, "px": 8 } },
+      "bookmark": { "file": "icon_bookmark.png -> icon_bookmark_filled.png when saved", "pos": [176, 246], "hit_area": [170, 242, 24, 24] },
+      "count_text_shadow": "draw the count first in count_shadow at (+1,+1), then in cream"
+    },
+    "caption": {
+      "author_avatar_16": { "sheet": "avatar_sheet_16.png", "frame": [16, 16], "frames": 6, "pos": [8, 222] },
+      "author": { "x": 28, "y": 224, "px": 12, "color": "cream" },
+      "text": { "x": 8, "y": 242, "line_height": 12, "max_lines": 3, "width": 156, "px": 10, "color": "cream" },
+      "tags": { "x": 8, "y": 279, "px": 10, "color": "tag_blue", "join": "two spaces" },
+      "music_note": { "file": "icon_music_note.png", "pos": [8, 291] },
+      "music_text": { "x": 19, "y": 291, "px": 8, "text": "Original sound", "note": "song title only after C confirms the source" }
+    },
+    "toast_saved": { "file": "toast_9slice.png", "slice": 6, "pos": [12, 132], "size": [150, 26],
+      "icon": { "file": "icon_check_circle.png", "pos_in_toast": [10, 6] }, "text": { "x": 30, "y": 8, "px": 10, "text": "Saved to your check list", "color": "cream" },
+      "show_ms": 1200 },
+    "swipe": "swipe up / mouse wheel / arrow key goes to the next reel (slide the video up 268 px over ~200 ms); no setScale"
+  },
+
+  "checklist_screen": {
+    "background": { "file": "checklist_bg.png", "pos": [0, 0], "size": [200, 336] },
+    "time": { "x": 12, "y": 3, "px": 10, "text": "9:41" },
+    "title": { "x_center": 100, "y": 22, "px": 24, "text": "To check", "color": "cream" },
+    "list_viewport": { "x": 0, "y": 56, "w": 200, "h": 240, "mask": true, "scroll": "drag / wheel when more than 8 rows" },
+    "row": { "file": "row_9slice.png", "slice": 4, "x": 8, "first_y": 56, "step": 30, "size": [184, 28],
+      "thumb": { "sheet": "thumb_sheet_24.png", "frame": [24, 24], "pos_in_row": [2, 2],
+                 "order": ["visa sh-q6", "cash sh-q2", "shops sh-q4", "name sh-q3", "train bj-q1", "fair bj-q2", "film cd-q4", "dinner cd-q2", "fire cs-q1", "envelope cs-q2"] },
+      "text": { "x": 32, "y_one_line": 9, "y_two_lines": [3, 14], "width": 128, "px": 10, "color": "row_text" },
+      "checkbox": { "file": "icon_checkbox.png / icon_checkbox_ticked.png", "pos_in_row": [166, 8], "note": "ticked when the claim is checked later in the game (the end report reuses this list)" } },
+    "button": { "file": "btn_red_9slice.png", "slice": 5, "pos": [16, 302], "size": [168, 24], "text": { "x_center": 84, "y": 6, "px": 12, "text": "Create my traveler", "color": "cream" } }
+  },
+
+  "reels": [
+    { "id": "pr-p01", "video": "reel_01_tea.png", "author": "Solo traveler", "avatar": 5, "claim": null, "likes": "48.2K", "comments": "3.1K", "shares": "9.6K",
+      "text": "You met me at a very Chinese time in my life.", "tags": ["#ChinaTravel", "#verychinese"] },
+    { "id": "pr-p02", "video": "reel_02_visa.png", "author": "Backpacker", "avatar": 0, "claim": "sh-q6", "row": "Visa-free ends in 2026?", "likes": "12.4K", "comments": "836", "shares": "1.1K",
+      "text": "Heads up: China's visa-free entry ends in 2026. You'll need a visa for Chinese New Year 2027!", "tags": ["#ChinaTravel", "#visafree"] },
+    { "id": "pr-p03", "video": "reel_03_cash.png", "author": "Travel tips", "avatar": 3, "claim": "sh-q2", "row": "China is 100% cashless?", "likes": "28.7K", "comments": "2.3K", "shares": "4.0K",
+      "text": "PSA: China is 100% cashless now. Don't bother bringing cash, nobody takes it.", "tags": ["#ChinaTravel", "#cashless"] },
+    { "id": "pr-p04", "video": "reel_04_shops.png", "author": "Weekend explorer", "avatar": 1, "claim": "sh-q4", "row": "Shops shut for a week?", "likes": "9.8K", "comments": "1.4K", "shares": "702",
+      "text": "Going for Chinese New Year? Everything shuts down for a week. Stock up on snacks!", "tags": ["#ChineseNewYear", "#ChinaTravel"] },
+    { "id": "pr-p05", "video": "reel_05_name.png", "author": "Festival fan", "avatar": 4, "claim": "sh-q3", "row": "'Chinese New Year' is the only name?", "likes": "21.5K", "comments": "960", "shares": "1.8K",
+      "text": "Happy Chinese New Year! That's the only name for it, right?", "tags": ["#ChineseNewYear"] },
+    { "id": "pr-p06", "video": "reel_06_train.png", "author": "Train nerd", "avatar": 2, "claim": "bj-q1", "row": "Train tickets only at the station?", "likes": "6.3K", "comments": "1.2K", "shares": "415",
+      "text": "You can only buy train tickets at the station window. Get there early for the queue.", "tags": ["#ChinaTrains", "#ChinaTravel"] },
+    { "id": "pr-p07", "video": "reel_07_fair.png", "author": "Culture lover", "avatar": 5, "claim": "bj-q2", "row": "Temple fairs open before New Year?", "likes": "15.0K", "comments": "688", "shares": "2.2K",
+      "text": "Beijing temple fairs start before New Year. Go early and skip the crowds!", "tags": ["#Beijing", "#templefair"] },
+    { "id": "pr-p08", "video": "reel_08_film.png", "author": "Vlogger", "avatar": 0, "claim": "cd-q4", "row": "Film anything in public?", "likes": "33.9K", "comments": "2.7K", "shares": "5.1K",
+      "text": "Filming my whole China trip. You can film anything you like in public there!", "tags": ["#ChinaTravel", "#travelvlog"] },
+    { "id": "pr-p09", "video": "reel_09_dinner.png", "author": "Food lover", "avatar": 1, "claim": "cd-q2", "row": "No need to book NYE dinner?", "likes": "18.6K", "comments": "1.9K", "shares": "2.4K",
+      "text": "New Year's Eve dinner? Just walk into any restaurant, no booking needed.", "tags": ["#ChineseFood", "#NewYearsEve"] },
+    { "id": "pr-p10", "video": "reel_10_fire.png", "author": "Night owl", "avatar": 3, "claim": "cs-q1", "row": "Firecrackers anywhere, all night?", "likes": "40.1K", "comments": "3.6K", "shares": "6.8K",
+      "text": "Firecrackers all night, everywhere! Bring earplugs.", "tags": ["#ChineseNewYear", "#firecrackers"] },
+    { "id": "pr-p11", "video": "reel_11_envelope.png", "author": "Family guest", "avatar": 2, "claim": "cs-q2", "row": "Guests must give red envelopes?", "likes": "11.2K", "comments": "2.8K", "shares": "930",
+      "text": "Staying with a family for New Year? As a guest you HAVE to give every kid a red envelope.", "tags": ["#redenvelope", "#ChineseNewYear"] },
+    { "id": "pr-p12", "video": "reel_12_sheep.png", "author": "Solo traveler", "avatar": 5, "claim": null, "likes": "52.7K", "comments": "4.4K", "shares": "12.3K",
+      "text": "The Year of the Sheep is almost here. Who's going?", "tags": ["#YearOfTheSheep", "#ChinaTravel"], "after": "open the To check list" }
+  ]
+}

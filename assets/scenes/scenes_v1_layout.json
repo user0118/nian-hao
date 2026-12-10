@@ -1,0 +1,960 @@
+{
+ "scenes": [
+  {
+   "id": "sh1_airport",
+   "size": [
+    640,
+    360
+   ],
+   "bg": "bg/scene_sh_airport_bg.png",
+   "fg": null,
+   "tint": "#FFF6EC",
+   "horizon": 185,
+   "scale_rule": "scale(feet) = 3 * (feet - 185) / (356 - 185)；停着时取最接近的整数（×1/×2/×3），走路途中用小数",
+   "origin": [
+    0.5,
+    0.958
+   ],
+   "origin_note": "精灵 32×48，脚底在第 46 行：origin(0.5, 46/48)，x / feet 就是脚底中心",
+   "start": {
+    "player": {
+     "x": 330,
+     "feet": 356,
+     "frame": 13
+    },
+    "mimi": {
+     "x": 430,
+     "feet": 350,
+     "frame": 0
+    }
+   },
+   "floor_polygon": [
+    [
+     0,
+     272
+    ],
+    [
+     135,
+     262
+    ],
+    [
+     140,
+     232
+    ],
+    [
+     480,
+     232
+    ],
+    [
+     490,
+     250
+    ],
+    [
+     640,
+     262
+    ],
+    [
+     640,
+     360
+    ],
+    [
+     0,
+     360
+    ]
+   ],
+   "floor_note": "能站人的地面（建议值）：路人路线都在这里面；如果以后做「点地面就走过去」，就用它判断点得到哪里。A 先用 debug 画出来再微调",
+   "npcs": [
+    {
+     "sprite": "npc_sh_airport_staff",
+     "x": 152,
+     "feet": 252,
+     "bubble": true,
+     "click": [
+      134,
+      196,
+      36,
+      58
+     ],
+     "stop": "desk"
+    },
+    {
+     "sprite": "npc_sh_shop_clerk",
+     "x": 546,
+     "feet": 274,
+     "bubble": true,
+     "click": [
+      526,
+      212,
+      40,
+      64
+     ],
+     "stop": "shop"
+    },
+    {
+     "sprite": "npc_passerby_p04",
+     "x": 372,
+     "feet": 232,
+     "bubble": false,
+     "note": "拖箱旅客，不能点"
+    }
+   ],
+   "stops": {
+    "desk": {
+     "player": [
+      198,
+      282
+     ],
+     "player_face": 5,
+     "mimi": [
+      250,
+      286
+     ],
+     "mimi_face": 0
+    },
+    "shop": {
+     "player": [
+      486,
+      290
+     ],
+     "player_face": 9,
+     "mimi": [
+      612,
+      296
+     ],
+     "mimi_face": 0
+    },
+    "exit_right": {
+     "player": [
+      700,
+      296
+     ],
+     "mimi": [
+      720,
+      296
+     ],
+     "note": "买完东西往右走出画面 → 地铁过场"
+    }
+   },
+   "walkers": [
+    {
+     "sheet": "crowd_long_goldbrown_light_navy",
+     "mode": "loop",
+     "speed": 22.7,
+     "start_offset_ms": 0,
+     "from": {
+      "x": 330,
+      "feet": 236
+     },
+     "to": {
+      "x": 664,
+      "feet": 276
+     },
+     "pause_ms": 0,
+     "fade_ends": true
+    },
+    {
+     "sheet": "crowd_hijab_none_medium_olive",
+     "mode": "loop",
+     "speed": 22.7,
+     "start_offset_ms": 4500,
+     "from": {
+      "x": 664,
+      "feet": 280
+     },
+     "to": {
+      "x": 290,
+      "feet": 236
+     },
+     "pause_ms": 0,
+     "fade_ends": true
+    },
+    {
+     "sheet": "crowd_buzz_black_light_medium_grey",
+     "mode": "loop",
+     "speed": 21.3,
+     "start_offset_ms": 15000,
+     "from": {
+      "x": 420,
+      "feet": 236
+     },
+     "to": {
+      "x": 664,
+      "feet": 286
+     },
+     "pause_ms": 0,
+     "fade_ends": true
+    },
+    {
+     "sheet": "crowd_bun_auburn_light_black",
+     "mode": "pingpong",
+     "speed": 20.0,
+     "start_offset_ms": 1500,
+     "from": {
+      "x": 262,
+      "feet": 258
+     },
+     "to": {
+      "x": 420,
+      "feet": 258
+     },
+     "pause_ms": 1800,
+     "fade_ends": false
+    },
+    {
+     "sheet": "crowd_sidepart_black_tan_mustard",
+     "mode": "pingpong",
+     "speed": 18.7,
+     "start_offset_ms": 4500,
+     "from": {
+      "x": 300,
+      "feet": 238
+     },
+     "to": {
+      "x": 430,
+      "feet": 238
+     },
+     "pause_ms": 2250,
+     "fade_ends": false
+    }
+   ],
+   "idlers": [
+    {
+     "sheet": "npc_passerby_p03",
+     "x": 238,
+     "feet": 234,
+     "start_frame": 0
+    },
+    {
+     "sheet": "npc_passerby_p09",
+     "x": 452,
+     "feet": 236,
+     "start_frame": 2
+    },
+    {
+     "sheet": "npc_passerby_p05",
+     "x": 318,
+     "feet": 233,
+     "start_frame": 1
+    },
+    {
+     "sheet": "npc_passerby_p11",
+     "x": 404,
+     "feet": 250,
+     "start_frame": 3
+    }
+   ],
+   "dialog": {
+    "box": [
+     60,
+     282,
+     520,
+     72
+    ],
+    "name_plate": [
+     140,
+     270,
+     112,
+     22
+    ]
+   }
+  },
+  {
+   "id": "sh2_yuyuan",
+   "size": [
+    640,
+    360
+   ],
+   "bg": "bg/scene_sh_yuyuan_bg.png",
+   "fg": null,
+   "tint": "#FFDEC4",
+   "horizon": 161,
+   "scale_rule": "scale(feet) = 3 * (feet - 161) / (356 - 161)；停着时取最接近的整数（×1/×2/×3），走路途中用小数",
+   "origin": [
+    0.5,
+    0.958
+   ],
+   "origin_note": "精灵 32×48，脚底在第 46 行：origin(0.5, 46/48)，x / feet 就是脚底中心",
+   "start": {
+    "player": {
+     "x": 330,
+     "feet": 356,
+     "frame": 13
+    },
+    "mimi": {
+     "x": 430,
+     "feet": 350,
+     "frame": 0
+    }
+   },
+   "floor_polygon": [
+    [
+     0,
+     296
+    ],
+    [
+     95,
+     288
+    ],
+    [
+     110,
+     265
+    ],
+    [
+     215,
+     252
+    ],
+    [
+     225,
+     215
+    ],
+    [
+     380,
+     215
+    ],
+    [
+     398,
+     232
+    ],
+    [
+     470,
+     300
+    ],
+    [
+     515,
+     360
+    ],
+    [
+     0,
+     360
+    ]
+   ],
+   "floor_note": "能站人的地面（建议值）：路人路线都在这里面；如果以后做「点地面就走过去」，就用它判断点得到哪里。A 先用 debug 画出来再微调",
+   "npcs": [
+    {
+     "sprite": "npc_sh_yuyuan_vendor",
+     "x": 200,
+     "feet": 262,
+     "bubble": true,
+     "click": [
+      180,
+      196,
+      40,
+      66
+     ],
+     "stop": "stall"
+    }
+   ],
+   "stops": {
+    "stall": {
+     "player": [
+      250,
+      290
+     ],
+     "player_face": 5,
+     "mimi": [
+      306,
+      296
+     ],
+     "mimi_face": 0
+    }
+   },
+   "walkers": [
+    {
+     "sheet": "crowd_curly_goldbrown_light_wine",
+     "mode": "waypoints",
+     "speed": 20.0,
+     "start_offset_ms": 0,
+     "points": [
+      {
+       "x": 236,
+       "feet": 246,
+       "pause_ms": 2250,
+       "face": "left"
+      },
+      {
+       "x": 360,
+       "feet": 232,
+       "pause_ms": 1350,
+       "face": "right"
+      },
+      {
+       "x": 318,
+       "feet": 214,
+       "pause_ms": 1800,
+       "face": "up"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_locs_black_deep_cream",
+     "mode": "waypoints",
+     "speed": 18.7,
+     "start_offset_ms": 3750,
+     "points": [
+      {
+       "x": 70,
+       "feet": 292,
+       "pause_ms": 3000,
+       "face": "up"
+      },
+      {
+       "x": 150,
+       "feet": 270,
+       "pause_ms": 750,
+       "face": "left"
+      },
+      {
+       "x": 256,
+       "feet": 236,
+       "pause_ms": 900,
+       "face": "right"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_hijab_none_light_medium_teal",
+     "mode": "waypoints",
+     "speed": 18.7,
+     "start_offset_ms": 1500,
+     "points": [
+      {
+       "x": 306,
+       "feet": 272,
+       "pause_ms": 1500,
+       "face": "right"
+      },
+      {
+       "x": 372,
+       "feet": 254,
+       "pause_ms": 2550,
+       "face": "right"
+      },
+      {
+       "x": 330,
+       "feet": 236,
+       "pause_ms": 750,
+       "face": "left"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_short_auburn_light_navy",
+     "mode": "waypoints",
+     "speed": 21.3,
+     "start_offset_ms": 6750,
+     "points": [
+      {
+       "x": 300,
+       "feet": 216,
+       "pause_ms": 1050,
+       "face": "up"
+      },
+      {
+       "x": 252,
+       "feet": 226,
+       "pause_ms": 750,
+       "face": "left"
+      },
+      {
+       "x": 276,
+       "feet": 260,
+       "pause_ms": 1200,
+       "face": "down"
+      },
+      {
+       "x": 348,
+       "feet": 244,
+       "pause_ms": 750,
+       "face": "right"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_long_black_tan_grey",
+     "mode": "waypoints",
+     "speed": 18.7,
+     "start_offset_ms": 2250,
+     "points": [
+      {
+       "x": 150,
+       "feet": 264,
+       "pause_ms": 2700,
+       "face": "up"
+      },
+      {
+       "x": 226,
+       "feet": 250,
+       "pause_ms": 750,
+       "face": "right"
+      },
+      {
+       "x": 196,
+       "feet": 270,
+       "pause_ms": 600,
+       "face": "left"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_bun_goldbrown_medium_mustard",
+     "mode": "waypoints",
+     "speed": 17.3,
+     "start_offset_ms": 5250,
+     "points": [
+      {
+       "x": 390,
+       "feet": 236,
+       "pause_ms": 3000,
+       "face": "right"
+      },
+      {
+       "x": 300,
+       "feet": 228,
+       "pause_ms": 1200,
+       "face": "left"
+      }
+     ]
+    }
+   ],
+   "idlers": [
+    {
+     "sheet": "npc_passerby_p02",
+     "x": 286,
+     "feet": 222,
+     "start_frame": 0
+    },
+    {
+     "sheet": "npc_passerby_p06",
+     "x": 342,
+     "feet": 226,
+     "start_frame": 2
+    },
+    {
+     "sheet": "npc_passerby_p12",
+     "x": 262,
+     "feet": 212,
+     "start_frame": 3
+    }
+   ],
+   "dialog": {
+    "box": [
+     60,
+     282,
+     520,
+     72
+    ],
+    "name_plate": [
+     140,
+     270,
+     112,
+     22
+    ]
+   }
+  },
+  {
+   "id": "bj2_street",
+   "size": [
+    640,
+    360
+   ],
+   "bg": "bg/scene_bj_street_bg.png",
+   "fg": null,
+   "tint": "#FFE2CC",
+   "horizon": 188,
+   "scale_rule": "scale(feet) = 3 * (feet - 188) / (356 - 188)；停着时取最接近的整数（×1/×2/×3），走路途中用小数",
+   "origin": [
+    0.5,
+    0.958
+   ],
+   "origin_note": "精灵 32×48，脚底在第 46 行：origin(0.5, 46/48)，x / feet 就是脚底中心",
+   "start": {
+    "player": {
+     "x": 330,
+     "feet": 356,
+     "frame": 13
+    },
+    "mimi": {
+     "x": 430,
+     "feet": 350,
+     "frame": 0
+    }
+   },
+   "floor_polygon": [
+    [
+     0,
+     330
+    ],
+    [
+     190,
+     300
+    ],
+    [
+     200,
+     252
+    ],
+    [
+     290,
+     205
+    ],
+    [
+     345,
+     205
+    ],
+    [
+     420,
+     250
+    ],
+    [
+     440,
+     300
+    ],
+    [
+     560,
+     300
+    ],
+    [
+     600,
+     340
+    ],
+    [
+     640,
+     345
+    ],
+    [
+     640,
+     360
+    ],
+    [
+     0,
+     360
+    ]
+   ],
+   "floor_note": "能站人的地面（建议值）：路人路线都在这里面；如果以后做「点地面就走过去」，就用它判断点得到哪里。A 先用 debug 画出来再微调",
+   "npcs": [
+    {
+     "sprite": "npc_bj_couplet_vendor",
+     "x": 214,
+     "feet": 268,
+     "bubble": true,
+     "click": [
+      194,
+      200,
+      40,
+      68
+     ],
+     "stop": "couplets"
+    }
+   ],
+   "stops": {
+    "couplets": {
+     "player": [
+      264,
+      282
+     ],
+     "player_face": 5,
+     "mimi": [
+      318,
+      286
+     ],
+     "mimi_face": 0
+    }
+   },
+   "walkers": [
+    {
+     "sheet": "crowd_bun_black_medium_olive",
+     "mode": "waypoints",
+     "speed": 20.0,
+     "start_offset_ms": 0,
+     "points": [
+      {
+       "x": 306,
+       "feet": 206,
+       "pause_ms": 1500,
+       "face": "down"
+      },
+      {
+       "x": 282,
+       "feet": 238,
+       "pause_ms": 750,
+       "face": "left"
+      },
+      {
+       "x": 290,
+       "feet": 262,
+       "pause_ms": 1050,
+       "face": "down"
+      },
+      {
+       "x": 330,
+       "feet": 236,
+       "pause_ms": 750,
+       "face": "up"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_buzz_darkbrown_deep_wine",
+     "mode": "waypoints",
+     "speed": 20.0,
+     "start_offset_ms": 2250,
+     "points": [
+      {
+       "x": 404,
+       "feet": 266,
+       "pause_ms": 3000,
+       "face": "right"
+      },
+      {
+       "x": 370,
+       "feet": 240,
+       "pause_ms": 750,
+       "face": "up"
+      },
+      {
+       "x": 340,
+       "feet": 210,
+       "pause_ms": 1350,
+       "face": "up"
+      },
+      {
+       "x": 360,
+       "feet": 228,
+       "pause_ms": 600,
+       "face": "right"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_sidepart_goldbrown_light_teal",
+     "mode": "waypoints",
+     "speed": 21.3,
+     "start_offset_ms": 4500,
+     "points": [
+      {
+       "x": 240,
+       "feet": 246,
+       "pause_ms": 900,
+       "face": "left"
+      },
+      {
+       "x": 396,
+       "feet": 246,
+       "pause_ms": 1200,
+       "face": "right"
+      },
+      {
+       "x": 318,
+       "feet": 222,
+       "pause_ms": 750,
+       "face": "up"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_curly_black_tan_grey",
+     "mode": "waypoints",
+     "speed": 18.7,
+     "start_offset_ms": 1125,
+     "points": [
+      {
+       "x": 244,
+       "feet": 232,
+       "pause_ms": 2550,
+       "face": "left"
+      },
+      {
+       "x": 300,
+       "feet": 214,
+       "pause_ms": 750,
+       "face": "up"
+      },
+      {
+       "x": 330,
+       "feet": 252,
+       "pause_ms": 900,
+       "face": "down"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_long_auburn_light_medium_black",
+     "mode": "waypoints",
+     "speed": 18.7,
+     "start_offset_ms": 6000,
+     "points": [
+      {
+       "x": 380,
+       "feet": 226,
+       "pause_ms": 2100,
+       "face": "right"
+      },
+      {
+       "x": 300,
+       "feet": 226,
+       "pause_ms": 750,
+       "face": "left"
+      },
+      {
+       "x": 270,
+       "feet": 214,
+       "pause_ms": 1500,
+       "face": "left"
+      }
+     ]
+    },
+    {
+     "sheet": "crowd_hijab_none_deep_navy",
+     "mode": "waypoints",
+     "speed": 20.0,
+     "start_offset_ms": 3375,
+     "points": [
+      {
+       "x": 336,
+       "feet": 204,
+       "pause_ms": 750,
+       "face": "down"
+      },
+      {
+       "x": 352,
+       "feet": 250,
+       "pause_ms": 1350,
+       "face": "right"
+      },
+      {
+       "x": 300,
+       "feet": 244,
+       "pause_ms": 750,
+       "face": "left"
+      }
+     ]
+    }
+   ],
+   "idlers": [
+    {
+     "sheet": "npc_passerby_p07",
+     "x": 262,
+     "feet": 220,
+     "start_frame": 2
+    },
+    {
+     "sheet": "npc_passerby_p08",
+     "x": 366,
+     "feet": 226,
+     "start_frame": 1
+    }
+   ],
+   "dialog": {
+    "box": [
+     60,
+     282,
+     520,
+     72
+    ],
+    "name_plate": [
+     140,
+     270,
+     112,
+     22
+    ]
+   }
+  }
+ ],
+ "metro": {
+  "id": "metro_car",
+  "size": [
+   640,
+   360
+  ],
+  "tint": "#FFF0E2",
+  "layers": [
+   {
+    "key": "scene_metro_tunnel",
+    "type": "tileSprite",
+    "w": 640,
+    "h": 360,
+    "scroll_px_per_sec": 186.7,
+    "note": "720 宽可平铺；tilePositionX += 速度 × dt（窗外往后滑）"
+   },
+   {
+    "key": "scene_metro_car",
+    "type": "image",
+    "note": "车窗已抠透明；整节车厢 + 车里所有人一起晃"
+   }
+  ],
+  "sway": {
+   "dy": 1,
+   "every_ms": 1800,
+   "hold_ms": 450,
+   "note": "车厢层和所有人物 y+1 停 450 ms，隧道层不动"
+  },
+  "scale": 2,
+  "seat_feet": 272,
+  "seated": [
+   {
+    "sheet": "seated_passerby_p01",
+    "x": 102
+   },
+   {
+    "sheet": "seated_passerby_p10",
+    "x": 151
+   },
+   {
+    "sheet": "seated_passerby_p05",
+    "x": 254
+   },
+   {
+    "sheet": "seated_passerby_p11",
+    "x": 450
+   },
+   {
+    "sheet": "seated_passerby_p12",
+    "x": 546
+   }
+  ],
+  "player_seat": {
+   "x": 302,
+   "rule": "玩家坐姿 = 正面待机帧(第 1 帧)：上半身取第 0–38 行，小腿和鞋取第 41–44 行，接在一起后底边对齐第 44 行"
+  },
+  "mimi_seat": {
+   "x": 349,
+   "sheet": "seated_mimi"
+  },
+  "standing": [
+   {
+    "sheet": "crowd_long_black_light_wine",
+    "x": 176,
+    "feet": 300,
+    "frame": 9
+   },
+   {
+    "sheet": "crowd_short_goldbrown_deep_olive",
+    "x": 430,
+    "feet": 298,
+    "frame": 5
+   }
+  ],
+  "sequence": [
+   "机场：玩家走出右边画面（约 1.9 s），淡出 0.45 s",
+   "车厢淡入 0.6 s",
+   "停 1.5 s",
+   "咩咩对话 \"Next stop, Yu Garden!\" / \"Hold on tight, it gets bumpy.\"",
+   "停 0.6 s，淡出 0.6 s",
+   "豫园开场画面淡入 0.6 s"
+  ],
+  "dialog": {
+   "box": [
+    60,
+    282,
+    520,
+    72
+   ],
+   "name_plate": [
+    140,
+    270,
+    112,
+    22
+   ]
+  }
+ },
+ "tick_note": "速度单位：sprite px/s。画面上实际速度 = speed × 当前 scale(feet)。走路帧：每走 3 个 sprite px 换一帧（脚步跟距离走，不会溜冰）；第 0、2 帧（脚着地）人物整体往下 1 sprite px。"
+}

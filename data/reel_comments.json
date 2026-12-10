@@ -1,0 +1,245 @@
+{
+  "_说明": "序章短视频的评论区（点右边的评论图标打开）。对得上的帖子用我们爬到的 YouTube 评论（Y 编号）和提问（Q 编号），按组规改写、去掉用户名，作者名都是泛称；对不上的写通用评论，src 写「通用」。原文和编码表只在组内，不放 GitHub。C 核对时可以改字或换编号。",
+  "comments": {
+    "pr-p01": [
+      {
+        "author": "Night owl",
+        "avatar": 2,
+        "en": "Tea by the window with lanterns outside. This is my Spring Festival mood.",
+        "zh": "窗外挂着灯笼，配一杯茶。这就是我的春节心情。",
+        "src": "通用（A 写，不是爬到的评论）",
+        "likes": "1.2K"
+      },
+      {
+        "author": "Student",
+        "avatar": 4,
+        "en": "Saving this for #ChineseNewYear inspo!",
+        "zh": "收藏了，当 #ChineseNewYear 的灵感！",
+        "src": "通用（A 写，不是爬到的评论）",
+        "likes": "356"
+      }
+    ],
+    "pr-p02": [
+      {
+        "author": "Traveler",
+        "avatar": 1,
+        "en": "Not true for everyone. I'm from South America and I got 30 days visa-free.",
+        "zh": "不是每个人都这样。我来自南美，免签待了 30 天。",
+        "src": "Y001（改写）",
+        "likes": "842"
+      },
+      {
+        "author": "Backpacker",
+        "avatar": 3,
+        "en": "Brazil doesn't need a visa for 30-day trips anymore.",
+        "zh": "巴西人现在 30 天以内的行程不用签证了。",
+        "src": "Y370（改写）",
+        "likes": "517"
+      },
+      {
+        "author": "Planner",
+        "avatar": 5,
+        "en": "So do I need a visa or not?? Where do I check?",
+        "zh": "所以我到底要不要签证？去哪里查？",
+        "src": "通用（A 写，不是爬到的评论）",
+        "likes": "98"
+      }
+    ],
+    "pr-p03": [
+      {
+        "author": "Foodie",
+        "avatar": 0,
+        "en": "Is this really true? What if my phone dies?",
+        "zh": "真的吗？手机没电怎么办？",
+        "src": "通用（A 写，不是爬到的评论）",
+        "likes": "1.1K"
+      },
+      {
+        "author": "Night owl",
+        "avatar": 2,
+        "en": "Bringing a little cash anyway, just in case.",
+        "zh": "还是带点现金吧，以防万一。",
+        "src": "通用（A 写，不是爬到的评论）",
+        "likes": "403"
+      }
+    ],
+    "pr-p04": [
+      {
+        "author": "Planner",
+        "avatar": 5,
+        "en": "Will everything be closed for almost two weeks?",
+        "zh": "是不是快两个星期都不开门？",
+        "src": "Q072（改写）",
+        "likes": "667"
+      },
+      {
+        "author": "Student",
+        "avatar": 4,
+        "en": "Are the malls open at all?",
+        "zh": "商场还开吗？",
+        "src": "Y242（改写）",
+        "likes": "219"
+      },
+      {
+        "author": "Local",
+        "avatar": 1,
+        "en": "Big cities get quiet because many people go back to their hometowns for the holiday.",
+        "zh": "大城市会变安静，是因为很多人回老家过年了。",
+        "src": "Y365（改写）",
+        "likes": "1.5K"
+      }
+    ],
+    "pr-p05": [
+      {
+        "author": "History fan",
+        "avatar": 3,
+        "en": "Some say Lunar New Year, some say Chinese New Year. Which one is right?",
+        "zh": "有人说 Lunar New Year，有人说 Chinese New Year，哪个才对？",
+        "src": "Q077（改写）",
+        "likes": "2.0K"
+      },
+      {
+        "author": "Traveler",
+        "avatar": 0,
+        "en": "In Vietnam we celebrate the Lunar New Year at the same time too!",
+        "zh": "我们越南也在同一时间过农历新年！",
+        "src": "Y332（改写）",
+        "likes": "930"
+      }
+    ],
+    "pr-p06": [
+      {
+        "author": "Backpacker",
+        "avatar": 3,
+        "en": "Is there an app for this? I really don't want to queue.",
+        "zh": "有没有 App 可以买？我真不想排队。",
+        "src": "通用（A 写，不是爬到的评论）",
+        "likes": "611"
+      },
+      {
+        "author": "Night owl",
+        "avatar": 2,
+        "en": "That queue in the video... 😱",
+        "zh": "视频里那条队伍……😱",
+        "src": "通用（A 写，不是爬到的评论）",
+        "likes": "244"
+      }
+    ],
+    "pr-p07": [
+      {
+        "author": "Foodie",
+        "avatar": 0,
+        "en": "A temple fair before New Year? I want the snacks!",
+        "zh": "过年前就有庙会？我要去吃小吃！",
+        "src": "通用（A 写，不是爬到的评论）",
+        "likes": "388"
+      },
+      {
+        "author": "Planner",
+        "avatar": 5,
+        "en": "Are you sure about the dates? Asking for my trip.",
+        "zh": "日期确定吗？我在排行程。",
+        "src": "通用（A 写，不是爬到的评论）",
+        "likes": "71"
+      }
+    ],
+    "pr-p08": [
+      {
+        "author": "Photographer",
+        "avatar": 4,
+        "en": "Tip: some places don't allow filming, and always ask people before you film them.",
+        "zh": "提醒：有些地方不让拍，拍人之前也一定要先问对方。",
+        "src": "Y324（改写，只取拍照礼仪）",
+        "likes": "1.3K"
+      },
+      {
+        "author": "Student",
+        "avatar": 1,
+        "en": "Can I film inside the metro?",
+        "zh": "地铁里能拍吗？",
+        "src": "通用（A 写，不是爬到的评论）",
+        "likes": "120"
+      }
+    ],
+    "pr-p09": [
+      {
+        "author": "Planner",
+        "avatar": 5,
+        "en": "Do these places need a booking, or can you just walk in?",
+        "zh": "这些地方要预约，还是直接去就行？",
+        "src": "Y120（改写）",
+        "likes": "702"
+      },
+      {
+        "author": "Foodie",
+        "avatar": 0,
+        "en": "New Year's Eve dinner is my dream!",
+        "zh": "年夜饭是我的梦想！",
+        "src": "通用（A 写，不是爬到的评论）",
+        "likes": "455"
+      }
+    ],
+    "pr-p10": [
+      {
+        "author": "Traveler",
+        "avatar": 3,
+        "en": "Are there fireworks in Guangzhou for Spring Festival?",
+        "zh": "广州春节有烟花吗？",
+        "src": "Q050（改写）",
+        "likes": "860"
+      },
+      {
+        "author": "Night owl",
+        "avatar": 2,
+        "en": "I waited all New Year's Eve and didn't see a single firework 😂",
+        "zh": "我除夕等了一整晚，一个烟花都没看到 😂",
+        "src": "Y251（改写）",
+        "likes": "2.2K"
+      }
+    ],
+    "pr-p11": [
+      {
+        "author": "Student",
+        "avatar": 4,
+        "en": "Do you still get red envelopes from the elders?",
+        "zh": "你们还会收到长辈的红包吗？",
+        "src": "Y002（改写）",
+        "likes": "1.8K"
+      },
+      {
+        "author": "Planner",
+        "avatar": 5,
+        "en": "How much should I put in one? Help!",
+        "zh": "一个红包放多少钱？救命！",
+        "src": "通用（A 写，不是爬到的评论）",
+        "likes": "390"
+      }
+    ],
+    "pr-p12": [
+      {
+        "author": "Foodie",
+        "avatar": 0,
+        "en": "Happy Year of the Sheep! 🐑",
+        "zh": "羊年快乐！🐑",
+        "src": "通用（A 写，不是爬到的评论）",
+        "likes": "3.0K"
+      },
+      {
+        "author": "Traveler",
+        "avatar": 1,
+        "en": "Shanghai, Beijing, Chengdu... who's coming with me?",
+        "zh": "上海、北京、成都……谁跟我一起？",
+        "src": "通用（A 写，不是爬到的评论）",
+        "likes": "1.1K"
+      },
+      {
+        "author": "Night owl",
+        "avatar": 2,
+        "en": "新年快乐! Happy New Year!",
+        "zh": "新年快乐！Happy New Year!",
+        "src": "通用（A 写，不是爬到的评论）",
+        "likes": "760"
+      }
+    ]
+  }
+}

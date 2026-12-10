@@ -1,0 +1,44 @@
+{
+  "portrait_size": [
+    48,
+    48
+  ],
+  "frames": {
+    "smile": 0,
+    "curious": 1,
+    "wink": 2,
+    "deadpan": 3,
+    "surprised": 4,
+    "happy": 5,
+    "worried": 6
+  },
+  "mini_badge_size": [
+    5,
+    5
+  ],
+  "mini_badge_origin": "左上角，相对于大头像左上角",
+  "mini_badge_pos": {
+    "shanghai": [
+      14,
+      36
+    ],
+    "beijing": [
+      29,
+      36
+    ],
+    "xian": [
+      14,
+      42
+    ],
+    "chaoshan": [
+      29,
+      42
+    ]
+  },
+  "order": [
+    "shanghai",
+    "beijing",
+    "xian",
+    "chaoshan"
+  ]
+}

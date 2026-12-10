@@ -1,0 +1,284 @@
+{
+ "note": "Prologue: visa-claim toast on Create my traveler + Quick check pre-test screens. Game pixels on the 640x360 canvas. Art has no text; text is Fusion Pixel drawn by code. Sizes: 24 = 12 px font x2 (title, bold), 20 = 10 px font x2, 16 = 8 px font x2, 12 / 10 = native. No setScale. Approved by B 2026-12-08.",
+ "text_rules": "y values are the centre of the capital letters (cap top to baseline), same as ui_create_traveler_layout.json. Only the title is bold (draw twice, second copy x+1).",
+ "palette": {
+  "text": "#4A2414",
+  "cream": "#FCEBC8",
+  "toast_sub": "#E8CFA4",
+  "contrast": {
+   "question / panel": 10.2,
+   "True cream / sage": 5.0,
+   "False cream / terracotta #A84E26": 4.7,
+   "number / octagon": 10.2,
+   "selected number dark / gold": 6.7,
+   "toast line 1": 11.7,
+   "toast line 2": 9.1,
+   "labels / card": 10.9
+  },
+  "rule": "False is terracotta, not red; numbers stay dark even on the gold selected octagon"
+ },
+ "visa_toast": {
+  "on": "Create my traveler, right after the player picks a Passport option (any option). Show once.",
+  "file": "toast_visa.png",
+  "pos": [
+   182,
+   211
+  ],
+  "size": [
+   278,
+   67
+  ],
+  "depth": "above everything on the create screen",
+  "box_inside_image": [
+   22,
+   22,
+   232,
+   34
+  ],
+  "line1": {
+   "text": "\"Visa-free entry ends in 2026?\"",
+   "x_center": 333.0,
+   "y": 245,
+   "px": 12,
+   "color": "cream"
+  },
+  "line2": {
+   "text": "Saved to your check list",
+   "x_center": 333.0,
+   "y": 257,
+   "px": 10,
+   "color": "toast_sub"
+  },
+  "anim": "pop in: alpha 0->1 + y +4->0 over 150 ms; stay 1800 ms; fade 300 ms. Tap anywhere to dismiss early",
+  "effect": "adds claim sh-q6 to the To-check list (already saved if the player bookmarked pr-p02; then just show the toast). Revealed at the Shanghai border",
+  "passport_options_short": [
+   "Visa-free",
+   "240h transit",
+   "Need a visa",
+   "Not sure"
+  ]
+ },
+ "quick_check": {
+  "flow": "Create my traveler -> Next -> Q1, Q2 (True / False / Not sure) -> Q3 (1-5) -> Done -> sucked into the phone. No answer feedback (this is the pre-test). Answers stay in the browser for the end report (post-test).",
+  "title": {
+   "text": "Quick check",
+   "x_center": 320,
+   "y": 33,
+   "px": 24,
+   "bold": true,
+   "color": "cream",
+   "plaque": [
+    164,
+    11,
+    312,
+    44
+   ]
+  },
+  "frame": {
+   "file": "qc_frame.png",
+   "pos": [
+    0,
+    0
+   ],
+   "contains": "card, corner clouds, title plaque, portrait frame + shadow"
+  },
+  "portrait_sprite": {
+   "same as create screen": "player frame 1, zoom 3",
+   "screen_rect": [
+    72,
+    110,
+    96,
+    144
+   ]
+  },
+  "dots": {
+   "files": [
+    "dot_on.png",
+    "dot_off.png"
+   ],
+   "centers": [
+    [
+     296,
+     79
+    ],
+    [
+     326,
+     79
+    ],
+    [
+     356,
+     79
+    ]
+   ],
+   "size": [
+    12,
+    12
+   ],
+   "rule": "dot i is on for question i (0-based)"
+  },
+  "question_panel": {
+   "file": "qpanel_9slice.png",
+   "slice": 8,
+   "true_false": [
+    246,
+    104,
+    300,
+    92
+   ],
+   "scale": [
+    224,
+    110,
+    344,
+    70
+   ],
+   "text": {
+    "px": 16,
+    "line_height": 20,
+    "color": "text",
+    "align": "centre, lines centred vertically in the panel",
+    "wrap": "true_false: 3 lines max (~26 chars per line); scale: 2 lines max (~30 chars)"
+   }
+  },
+  "true_false": {
+   "buttons": {
+    "true": {
+     "file": "btn_true.png",
+     "pos": [
+      254,
+      214
+     ],
+     "icon": "icon_check.png",
+     "word": "True"
+    },
+    "false": {
+     "file": "btn_false.png",
+     "pos": [
+      406,
+      214
+     ],
+     "icon": "icon_cross.png",
+     "word": "False"
+    },
+    "size": [
+     132,
+     42
+    ],
+    "image_size_with_shadow": [
+     134,
+     45
+    ],
+    "content": "icon + 6 px + word, centred together: total = iconW + 6 + textW; icon x = btn.x + (w - total)/2, icon y = btn.y + (h - iconH)/2; text x = icon x + iconW + 6, y = btn.y + h/2",
+    "text": {
+     "px": 16,
+     "color": "cream"
+    },
+    "press": "move button + content down 1 px while pressed"
+   },
+   "not_sure": {
+    "file": "btn_notsure.png",
+    "rect": [
+     508,
+     300,
+     90,
+     28
+    ],
+    "text": {
+     "text": "Not sure",
+     "px": 12,
+     "color": "text",
+     "x_center": 553.0,
+     "y": 314.0
+    },
+    "cloud": {
+     "file": "cloud_small.png",
+     "pos": [
+      452,
+      302
+     ]
+    }
+   },
+   "after_answer": "go to the next question at once (no right/wrong shown)"
+  },
+  "scale": {
+   "octagons": {
+    "files": {
+     "off": "octo_off.png",
+     "on": "octo_on.png"
+    },
+    "size": [
+     48,
+     48
+    ],
+    "centers_x": [
+     246,
+     321,
+     396,
+     471,
+     546
+    ],
+    "top_y": 194,
+    "pos": "(cx - 24, top_y)",
+    "number": {
+     "px": 20,
+     "color": "text",
+     "y": 218.0,
+     "note": "dark on the gold one too"
+    }
+   },
+   "labels": [
+    {
+     "text": "Not really",
+     "x_center": 246,
+     "y": 258,
+     "px": 12,
+     "half_width": 30
+    },
+    {
+     "text": "Can't wait!",
+     "x_center": 546,
+     "y": 258,
+     "px": 12,
+     "half_width": 33
+    }
+   ],
+   "dashes": {
+    "files": [
+     "dash_left.png",
+     "dash_right.png"
+    ],
+    "size": [
+     9,
+     3
+    ],
+    "pos": "left: (x_center - half_width - 12, y - 1); right: (x_center + half_width + 3, y - 1)"
+   },
+   "done": {
+    "file": "btn_next.png (from ui_create_traveler)",
+    "pos": [
+     473,
+     301
+    ],
+    "text": {
+     "text": "Done",
+     "px": 12,
+     "color": "cream",
+     "x_center": 529,
+     "y": 316.5
+    },
+    "enabled_when": "a number is picked",
+    "cloud": {
+     "file": "cloud_small.png",
+     "pos": [
+      421,
+      302
+     ]
+    }
+   }
+  },
+  "content_placeholders": {
+   "q1": "Shops in China close for a whole week during Chinese New Year.",
+   "q2": "TBD by C (same item as in the end report / post-test)",
+   "q3": "How much do you want to spend Chinese New Year in China? (1 Not really - 5 Can't wait!)"
+  }
+ }
+}

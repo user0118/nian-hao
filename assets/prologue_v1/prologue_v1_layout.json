@@ -1,0 +1,331 @@
+{
+ "canvas": [
+  640,
+  360
+ ],
+ "note": "all coordinates in 640x360 game pixels; images are drawn at 1x (already at their final size) unless a scale is given",
+ "transition": {
+  "order": "reels -> To check -> tap \"Create my traveler\" -> glow -> video -> white -> create traveler screen",
+  "glow": {
+   "file": "transition/screen_glow.png",
+   "x": 220,
+   "y": 12,
+   "alpha_from": 0,
+   "alpha_to": 0.78,
+   "ms": 700,
+   "room_dim": {
+    "color": "#34101A",
+    "alpha_to": 0.25,
+    "ms": 700
+   },
+   "note": "the video starts on exactly this glowing frame"
+  },
+  "video": {
+   "file": "transition/pr_suckin.mp4",
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 24,
+   "seconds": 8.0,
+   "audio": true,
+   "fit": "scale to 640x360 canvas (x0.5) or play full-screen",
+   "ends_on": "white"
+  },
+  "after_video": {
+   "hold_white_ms": 500,
+   "fade_to": "create traveler screen",
+   "fade_ms": 500
+  }
+ },
+ "cabin": {
+  "layers_bottom_to_top": [
+   "cabin/cabin_bg.png (0,0) - 7 passengers in rows 2-3 already baked in",
+   "player sitter (full)",
+   "mimi sitter (full)",
+   "cabin/cabin_fg_armrests.png (0,0) - hides only hips / thigh sides",
+   "player sitter again, cropped to rows 0..keep_rows (arms, hands, head back in front of the armrests)",
+   "mimi sitter again, cropped to rows 0..keep_rows",
+   "cabin/belt_player.png (0,0)",
+   "cabin/belt_mimi.png (0,0)",
+   "attendant",
+   "announce bar",
+   "dialog"
+  ],
+  "player_sit": {
+   "file": "sprites/player_sit/player_sit_{style}_{hair}_{skin}_{coat}.png",
+   "top_left": [
+    390,
+    198
+   ],
+   "note2": "every hairstyle has its own height: place by bottom-centre (x=428, bottom=342), top-left = (int(428 - w/2), 342 - h)",
+   "keep_rows": 109,
+   "scale": 1,
+   "note": "same names as player_pack (hijab: hair = none); 435 files, already x1.7"
+  },
+  "mimi_sit": {
+   "file": "sprites/mimi_sit.png",
+   "top_left": [
+    476,
+    216
+   ],
+   "keep_rows": 95,
+   "scale": 1,
+   "note": "already x1.9"
+  },
+  "tint": "#FFECDC (already multiplied into the seated sprites and the attendant stop frame)",
+  "attendant": {
+   "walk_sheet": "sprites/npc/npc_cabin_attendant_walk_down.png",
+   "frame": [
+    32,
+    48
+   ],
+   "frames": 4,
+   "ms_per_frame": 180,
+   "from": {
+    "x": 320,
+    "feet": 212
+   },
+   "to": {
+    "x": 326,
+    "feet": 354
+   },
+   "ms": 3360,
+   "ease": "0.65*linear + 0.35*smoothstep",
+   "scale_from_feet": "3.5*(feet-135)/(354-135)  (tween scale, the one allowed non-integer case while moving)",
+   "stop_frame": {
+    "file": "sprites/npc/npc_cabin_attendant_idle_stop.png",
+    "top_left": [
+     270,
+     186
+    ],
+    "note": "already x3.5"
+   },
+   "tint": "#FFECDC"
+  },
+  "wake_up": {
+   "from_white_ms": 1000,
+   "then": "announce bar",
+   "then2": "attendant walks in",
+   "then3": "dialog"
+  },
+  "announce": {
+   "bar": "cabin/announce_bar_9slice.png",
+   "slice": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "h": 26,
+   "y": 10,
+   "centre_x": 320,
+   "width": "24 + text width + 12",
+   "icon": {
+    "file": "cabin/icon_speaker.png",
+    "dx": 9,
+    "dy": 9
+   },
+   "text": {
+    "dx": 24,
+    "cy": 23,
+    "size": 12,
+    "color": "#FCEBC8",
+    "font": "Fusion Pixel",
+    "type_ms_per_char": 22
+   },
+   "placeholder_text": "Ladies and gentlemen, we will land in Shanghai shortly.",
+   "show_ms": 1800,
+   "in_out_ms": 200
+  },
+  "dialog": {
+   "style": "dialog v2 (see beijing_v2 dialog)",
+   "speaker": "Cabin attendant",
+   "portrait": "portraits/portrait_pr_cabin_attendant_smile.png",
+   "placeholder_lines": [
+    "Good morning! We'll be landing in",
+    "Shanghai in about 30 minutes."
+   ]
+  }
+ },
+ "ui": {
+  "dim": {
+   "color": "#000000",
+   "alpha": 0.35,
+   "note": "dim the cabin behind the cards"
+  },
+  "arrival_card": {
+   "file": "ui/arrival_card.png",
+   "x": 0,
+   "y": 0,
+   "texts": [
+    {
+     "text": "Arrival Card 入境卡",
+     "x": 361.0,
+     "y": 46.0,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "mm"
+    },
+    {
+     "text": "Family name",
+     "x": 268.0,
+     "y": 81.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm"
+    },
+    {
+     "text": "Given name",
+     "x": 268.0,
+     "y": 127.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm"
+    },
+    {
+     "text": "Date of birth",
+     "x": 268.0,
+     "y": 172.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm"
+    },
+    {
+     "text": "Nationality",
+     "x": 268.0,
+     "y": 217.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm"
+    },
+    {
+     "text": "Flight no.",
+     "x": 268.0,
+     "y": 258.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm"
+    },
+    {
+     "text": "DD",
+     "x": 277.0,
+     "y": 192.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm"
+    },
+    {
+     "text": "MM",
+     "x": 344.0,
+     "y": 192.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm"
+    },
+    {
+     "text": "YYYY",
+     "x": 410.0,
+     "y": 192.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "lm"
+    },
+    {
+     "text": "Done",
+     "x": 423.0,
+     "y": 303.0,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "mm"
+    }
+   ],
+   "slots": {
+    "mimi": {
+     "body": "ui/layers/mimi_happy_body_clean.png",
+     "hooves": "ui/layers/mimi_happy_hooves.png",
+     "x": 160,
+     "y": 85,
+     "order": "Mimi body under the card, hooves over the card"
+    },
+    "cursor": {
+     "x": 278,
+     "y": 96,
+     "w": 2,
+     "h": 14,
+     "color": "#4A2414",
+     "note": "blinking text cursor in the field being typed"
+    }
+   },
+   "note": "name + birthday typed by the player; DD / MM / YYYY are dropdowns; Nationality / Flight no. greyed, pre-filled"
+  },
+  "zodiac_card": {
+   "file": "ui/zodiac_card.png",
+   "x": 0,
+   "y": 0,
+   "texts": [
+    {
+     "text": "Your zodiac",
+     "x": 320.0,
+     "y": 43.0,
+     "size": 16,
+     "color": "#FCEBC8",
+     "anchor": "mm"
+    },
+    {
+     "text": "Zodiac years start at",
+     "x": 320.0,
+     "y": 255.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "mm"
+    },
+    {
+     "text": "Spring Festival, not Jan 1.",
+     "x": 320.0,
+     "y": 270.0,
+     "size": 12,
+     "color": "#4A2414",
+     "anchor": "mm"
+    },
+    {
+     "text": "Got it",
+     "x": 320.5,
+     "y": 299.5,
+     "size": 12,
+     "color": "#FCEBC8",
+     "anchor": "mm"
+    }
+   ],
+   "slots": {
+    "ribbon": {
+     "file": "ui/zodiac_ribbon/zodiac_ribbon_{Animal}.png",
+     "x": 223,
+     "y": 197,
+     "note": "arched ribbon with the zodiac name baked in, one file per animal"
+    },
+    "zodiac_circle": {
+     "cx": 320,
+     "cy": 140,
+     "r": 49,
+     "note": "put the zodiac animal (zodiac_sheet.png, 16x16) here at x4 (64x64), centred"
+    }
+   },
+   "animals": [
+    "Rat",
+    "Ox",
+    "Tiger",
+    "Rabbit",
+    "Dragon",
+    "Snake",
+    "Horse",
+    "Sheep",
+    "Monkey",
+    "Rooster",
+    "Dog",
+    "Pig"
+   ],
+   "note": "zodiac animal art: zodiac pack (zodiac/README_zodiac.md)"
+  }
+ }
+}

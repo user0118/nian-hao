@@ -1,0 +1,52 @@
+{
+  "note": "Coordinates are relative to the card's top-left corner (origin 0,0), in game pixels on the 640x360 canvas. Text is written by code in Fusion Pixel.",
+  "palette": {
+    "outline": "#3B1E14", "paper": "#F8E2BA", "paper_edge": "#EFCF9C", "gold": "#E09A3A", "gold_dark": "#A8641E",
+    "red": "#B4402A", "red_dark": "#7E2418", "cream_text_on_dark": "#FCEBC8",
+    "text_main": "#3B1E14", "text_secondary": "#7A4224", "text_good": "#4A584A", "text_button": "#B4402A"
+  },
+  "frame": { "file": "card_frame_9slice.png", "size": [48, 48], "slice": 16, "texture": "paper_tile.png tiled from (10,10) to (w-10,h-10)" },
+  "news": {
+    "size": [320, 184],
+    "tag_news": [10, -10],
+    "deco_knot": [290, -6],
+    "deco_newspaper": [16, 30],
+    "deco_cloud_watermark": [232, 36],
+    "text_header": { "x_right": 296, "y": 16, "px": 12, "color": "text_secondary", "example": "Chengdu · 成都 · 2/4" },
+    "text_number": { "x": 62, "y": 36, "px": 24, "color": "text_main" },
+    "text_caption": { "x": 24, "y": 78, "width": 272, "line_height": 16, "max_lines": 2, "px": 12 },
+    "divider_cloud": { "x_center": 160, "y": 116 },
+    "text_source": { "x": 24, "y": 130, "px": 10, "color": "text_secondary" },
+    "button": { "x_right": 296, "y": 152, "text": "Got it ▶", "color": "text_button" }
+  },
+  "reveal": {
+    "width": 432,
+    "height": { "officially_true_but": 320, "true_or_false": 280 },
+    "stamp_checked": [18, 22],
+    "verdict_bar": { "pos": [250, 26], "files": { "false": "verdict_false.png", "true": "verdict_true.png", "but": "verdict_but.png" }, "note": "verdict words are drawn in the image; do not write text on it" },
+    "text_x": 24, "text_width": 384, "line_height": 18, "px": 12,
+    "flow_from_y": 68,
+    "flow": [
+      { "item": "claim", "bold": true, "max_lines": 2, "gap_after": 6 },
+      { "item": "guess_result", "icon": "icon_check.png | icon_cross.png", "icon_dx": 0, "text_dx": 18, "gap_after": 8 },
+      { "item": "divider_cloud", "x_center": 216, "height": 9, "gap_after": 12 },
+      { "item": "explanation", "max_lines": 4, "gap_after": 10 },
+      { "item": "tip (only for officially_true_but)", "icon": "icon_tip.png", "text_dx": 18, "bold": true, "width": 328, "max_lines": 2, "gap_after": 8 },
+      { "item": "source", "px": 10, "color": "text_secondary" }
+    ],
+    "mimi_portrait": { "pos_from_bottom_right": [68, 56], "frame_if_guessed_right": 2, "frame_if_guessed_wrong": 3, "note": "48x48 portrait sits on the bottom gold rule: x = width-68, y = height-56" },
+    "deco_sparkle": { "pos_from_bottom_right": [26, 62] },
+    "button": { "x": "width-166", "y": "height-34", "text": "Continue ▶" }
+  },
+  "city": {
+    "size": [224, 112],
+    "position_on_map": "card top-left = (cityX - 112, cityY - 125)",
+    "pin_pointer": "(cityX - 8, cardY + 110)  -- its top 2 rows cover the card's bottom outline",
+    "badge": [12, 12],
+    "deco_mapdoodle": [120, 36],
+    "text_title": { "x": 50, "y": 13, "px": 12, "bold": true, "example": "Next: Chengdu · 成都" },
+    "text_date": { "x": 50, "y": 30, "px": 10, "color": "text_secondary" },
+    "text_data": { "x": 14, "y": 52, "width": 196, "line_height": 17, "max_lines": 2 },
+    "text_source": { "x": 14, "y": 88, "px": 10, "color": "text_secondary" }
+  }
+}

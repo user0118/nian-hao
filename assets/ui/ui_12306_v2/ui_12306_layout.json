@@ -1,0 +1,811 @@
+{
+ "note": "v2 (2026-12-07): D965/D967 overnight EMU sleepers from Beijingfengtai. 12306-style ticket app, pixel parchment style (北京一幕). Coordinates in game pixels on the 640x360 canvas. Phone-relative coordinates have origin at the phone's top-left; cards and panels have their own origin. Text is written by code in Fusion Pixel (12 px; 10 / 8 px for small text; 24 px = the 12 px font at 2x). Text y = top of the text box; adjust by ±1 px once the real font is in. All art in assets/ui/12306/. No setScale.",
+ "palette": {
+  "outline": "#3B1E14",
+  "paper": "#F8E2BA",
+  "card": "#FCEBC8",
+  "edge": "#EFCF9C",
+  "edge2": "#E2B47A",
+  "gold": "#E09A3A",
+  "gold_dark": "#A8641E",
+  "red": "#B4402A",
+  "red_dark": "#7E2418",
+  "text_main": "#3B1E14",
+  "text_secondary": "#7A4224",
+  "text_price": "#A63A26",
+  "text_train_no": "#8C5018",
+  "text_on_red": "#FCEBC8",
+  "text_good": "#4A584A",
+  "soldout_bg": "#D6C6A6",
+  "soldout_text": "#4E3E2E",
+  "contrast": {
+   "main/card": 12.9,
+   "secondary/card": 6.8,
+   "price/card": 5.5,
+   "price/paper": 5.1,
+   "train_no/card": 5.5,
+   "on_red": 4.8,
+   "good/paper": 6.0,
+   "soldout": 6.1
+  }
+ },
+ "nineslice": {
+  "card_9slice.png": {
+   "size": [
+    24,
+    24
+   ],
+   "slice": 8
+  },
+  "card_active_9slice.png": {
+   "size": [
+    24,
+    24
+   ],
+   "slice": 8,
+   "use": "expanded train card, Paying modal"
+  },
+  "seat_panel_9slice.png": {
+   "size": [
+    16,
+    16
+   ],
+   "slice": 6
+  },
+  "btn_red_9slice.png": {
+   "size": [
+    16,
+    16
+   ],
+   "slice": 6
+  },
+  "btn_outline_9slice.png": {
+   "size": [
+    16,
+    16
+   ],
+   "slice": 6
+  },
+  "tag_9slice.png": {
+   "size": [
+    9,
+    9
+   ],
+   "slice": 3
+  }
+ },
+ "phone": {
+  "file": "phone_frame.png",
+  "size": [
+   280,
+   352
+  ],
+  "pos_on_canvas": [
+   24,
+   4
+  ],
+  "depth": "above the dimmed map",
+  "dim_map_behind": "rect 640x360, color #180E0A alpha 0.59",
+  "btn_back": [
+   12,
+   12
+  ],
+  "btn_back_size": [
+   18,
+   18
+  ],
+  "plaque_title": [
+   72,
+   40
+  ],
+  "title": {
+   "x_center": 140,
+   "y": 50,
+   "px": 12,
+   "color": "text_main",
+   "one_line": true,
+   "s1": "Beijing [icon_train_small] Chengdu  (icon at text_end+3, y 52; second word at text_end+22). With Chinese subtitles on: 北京 [icon] 成都",
+   "s2": "Book · 预订",
+   "s3": "Payment · 支付结果"
+  }
+ },
+ "s1_list": {
+  "btn_refresh": [
+   250,
+   12
+  ],
+  "btn_prev": [
+   16,
+   78
+  ],
+  "btn_next": [
+   250,
+   78
+  ],
+  "date_field": [
+   76,
+   76
+  ],
+  "date_text": {
+   "x_center": 146,
+   "y": 80,
+   "px": 12,
+   "text": "Wed, Feb 03"
+  },
+  "list_viewport": {
+   "x": 12,
+   "y": 100,
+   "w": 256,
+   "h": 218,
+   "mask": true,
+   "first_card_y": 6,
+   "gap": 8,
+   "scroll": "drag / wheel; when a card expands, scroll so its bottom is at viewport bottom - 4 (do not scroll past the top)",
+   "preview_scroll": "preview with D965 expanded uses scroll 56 (D965 at the top, D967 peeking below)"
+  },
+  "card": {
+   "width": 256,
+   "height_collapsed": 46,
+   "height_expanded": "46 + sum(row heights) + 10",
+   "frame": "card_9slice (collapsed) / card_active_9slice (expanded)",
+   "dep_time": {
+    "x": 10,
+    "y": 6,
+    "px": 24,
+    "color": "text_main"
+   },
+   "train_no": {
+    "x_center": 96,
+    "y": 4,
+    "px": 12,
+    "color": "text_train_no"
+   },
+   "train_arrow_short": [
+    74,
+    16
+   ],
+   "duration": {
+    "icon_clock": "x = 96 - (textWidth+10)/2, y 23",
+    "text": "x = icon_x + 10, y 22, px 10, text_secondary"
+   },
+   "arr_time": {
+    "x": 126,
+    "y": 6,
+    "px": 24
+   },
+   "next_day": {
+    "text": "+1",
+    "x": "arr_time right + 2",
+    "y": 3,
+    "px": 8,
+    "color": "text_price"
+   },
+   "dep_station": {
+    "x": 10,
+    "y": 32,
+    "px": 10,
+    "color": "text_secondary",
+    "text": "station name in pinyin, as the real English app: Beijingxi / Beijingfengtai"
+   },
+   "arr_station": {
+    "x": 126,
+    "y": 32,
+    "px": 10,
+    "color": "text_secondary",
+    "text": "Chengdudong"
+   },
+   "price_from_label": {
+    "text": "From",
+    "x_right": 246,
+    "y": 5,
+    "px": 10,
+    "color": "text_secondary"
+   },
+   "price_number": {
+    "x_right": 246,
+    "y": 16,
+    "px": 24,
+    "color": "text_price",
+    "note": "digits only, max 3 digits (lowest fare)"
+   },
+   "price_yen": {
+    "text": "¥",
+    "x_right": "246 - numberWidth - 1",
+    "y": 27,
+    "px": 12,
+    "color": "text_price"
+   },
+   "max_widths": {
+    "dep_time": 60,
+    "arr_time+plus": 66,
+    "price_block": 48,
+    "station": 108
+   }
+  },
+  "seat_panel": {
+   "file": "seat_panel_9slice",
+   "pos": [
+    8,
+    46
+   ],
+   "w": 240,
+   "h": "sum(row heights) + 6",
+   "rows_start_y": 49
+  },
+  "seat_row": {
+   "height": 22,
+   "height_with_left_count": 26,
+   "o": "(rowHeight - 22) / 2",
+   "class_name": {
+    "x": 18,
+    "y": "see plain_row / left_row / berth_row",
+    "px": 12,
+    "color": "text_main"
+   },
+   "price": {
+    "x_right": 180,
+    "y": "see plain_row / left_row / berth_row",
+    "px": 12,
+    "color": "text_price"
+   },
+   "left_count": {
+    "x_right": 180,
+    "y": "see plain_row / left_row / berth_row",
+    "px": 8,
+    "color": "text_good",
+    "example": "2 left"
+   },
+   "button": {
+    "x": 190,
+    "y": "see plain_row / left_row / berth_row",
+    "size": [
+     48,
+     16
+    ],
+    "files": {
+     "book": "btn_book.png",
+     "sold_out": "btn_soldout.png"
+    },
+    "label": {
+     "x_center": 24,
+     "y": 4,
+     "px": 10,
+     "book": {
+      "text": "Book",
+      "color": "text_on_red"
+     },
+     "sold_out": {
+      "text": "Sold out",
+      "color": "soldout_text"
+     }
+    }
+   },
+   "divider_dots": {
+    "x": 14,
+    "y": "row_y + rowHeight - 1",
+    "between rows only": true
+   },
+   "height_with_berths": 32,
+   "berth_row": {
+    "when": "sleeper classes (EMU sleeper / EMU deluxe sleeper)",
+    "class_name_y": "row_y + 5",
+    "price_y": "row_y + 5",
+    "left_count_y": "row_y + 17",
+    "button_y": "row_y + 8",
+    "berth_line": {
+     "x": 18,
+     "y": "row_y + 19",
+     "px": 8,
+     "color": "text_secondary",
+     "example": "Upper ¥1840 · Lower ¥2070"
+    }
+   },
+   "left_row": {
+    "class_name_y": "row_y + 8",
+    "price_y": "row_y + 3",
+    "left_count_y": "row_y + 16",
+    "button_y": "row_y + 5"
+   },
+   "plain_row": {
+    "class_name_y": "row_y + 6",
+    "price_y": "row_y + 6",
+    "button_y": "row_y + 3"
+   }
+  }
+ },
+ "s2_book": {
+  "trip_card": {
+   "pos": [
+    12,
+    80
+   ],
+   "size": [
+    256,
+    90
+   ],
+   "frame": "card_9slice",
+   "rows_y": 6,
+   "rows": "see trip_rows"
+  },
+  "seat_strip": {
+   "file": "seat_panel_9slice",
+   "pos_in_card": [
+    8,
+    60
+   ],
+   "size": [
+    240,
+    24
+   ],
+   "class_text": {
+    "x": 32,
+    "y": 66,
+    "px": 12
+   },
+   "icon_chevron_down": "x = 32 + textWidth + 4, y 71",
+   "price": {
+    "x_right": 238,
+    "y": 66,
+    "px": 12,
+    "color": "text_price"
+   },
+   "icon": "icon_berth.png for sleepers, icon_seat.png for seats (at 16,66)"
+  },
+  "passengers_heading": {
+   "x": 16,
+   "y": 178,
+   "px": 12,
+   "text": "Passengers"
+  },
+  "passenger_card": {
+   "pos": [
+    12,
+    194
+   ],
+   "size": [
+    256,
+    44
+   ],
+   "frame": "card_9slice",
+   "avatar_frame": [
+    8,
+    8
+   ],
+   "avatar_head": {
+    "pos": [
+     12,
+     12
+    ],
+    "size": [
+     20,
+     20
+    ],
+    "how": "the player's chosen texture, frame 1, crop x 6–25 / y 4–23, circular mask 20x20"
+   },
+   "name": {
+    "x": 44,
+    "y": 8,
+    "px": 12,
+    "text": "Traveler (or the player's name)"
+   },
+   "tag": {
+    "file": "tag_9slice",
+    "pos": [
+     44,
+     25
+    ],
+    "size": [
+     38,
+     14
+    ],
+    "text": "Adult",
+    "x_center": 19,
+    "y": 3,
+    "px": 8,
+    "color": "text_secondary"
+   },
+   "doc": {
+    "x": 88,
+    "y": 26,
+    "px": 10,
+    "text": "Passport",
+    "color": "text_secondary",
+    "note": "never show a document number"
+   },
+   "icon_verified": [
+    136,
+    26
+   ],
+   "verified": {
+    "x": 149,
+    "y": 26,
+    "px": 10,
+    "text": "Verified",
+    "color": "text_good"
+   }
+  },
+  "btn_add_edit": {
+   "file": "btn_outline_9slice",
+   "pos": [
+    12,
+    244
+   ],
+   "size": [
+    256,
+    22
+   ],
+   "icon_plus": "centred with text, y 6",
+   "text": "Add/edit passengers",
+   "px": 12,
+   "color": "#B4402A",
+   "clickable": false
+  },
+  "ticketing_policy": {
+   "x": 16,
+   "y": 274,
+   "px": 10,
+   "color": "text_secondary",
+   "icon_info": "x = text end + 3, y 275",
+   "clickable": false
+  },
+  "btn_purchase": {
+   "file": "btn_red_9slice",
+   "pos": [
+    12,
+    288
+   ],
+   "size": [
+    256,
+    24
+   ],
+   "text": "Purchase",
+   "x_center": 128,
+   "y": 6,
+   "px": 12,
+   "color": "text_on_red"
+  },
+  "paying_overlay": {
+   "dim": {
+    "rect": [
+     7,
+     74,
+     266,
+     264
+    ],
+    "color": "#3B1E14",
+    "alpha": 0.55
+   },
+   "modal": {
+    "file": "card_active_9slice",
+    "pos": [
+     80,
+     170
+    ],
+    "size": [
+     120,
+     56
+    ]
+   },
+   "spinner": {
+    "file": "spinner_sheet.png",
+    "frame": [
+     16,
+     16
+    ],
+    "frames": 8,
+    "frameRate": 10,
+    "pos_in_modal": [
+     52,
+     10
+    ]
+   },
+   "text": {
+    "x_center": 60,
+    "y": 34,
+    "px": 12,
+    "text": "Paying..."
+   },
+   "duration_ms": 800,
+   "then": "s3_success"
+  }
+ },
+ "s3_success": {
+  "no_back_button": true,
+  "success_medallion": [
+   108,
+   76
+  ],
+  "title": {
+   "x_center": 140,
+   "y": 140,
+   "px": 24,
+   "text": "Payment successful",
+   "color": "text_main"
+  },
+  "line1": {
+   "x_center": 140,
+   "y": 162,
+   "px": 10,
+   "text": "Your ticket is ready.",
+   "color": "text_secondary"
+  },
+  "line2": {
+   "x_center": 140,
+   "y": 174,
+   "px": 10,
+   "text": "Show your passport at the station.",
+   "color": "text_secondary"
+  },
+  "ticket_card": {
+   "pos": [
+    12,
+    190
+   ],
+   "size": [
+    256,
+    96
+   ],
+   "frame": "card_9slice",
+   "rows_y": 6,
+   "ticket_perf": [
+    0,
+    60
+   ],
+   "class_text": {
+    "x": 26,
+    "y": 71,
+    "px": 12,
+    "example": "EMU deluxe sleeper"
+   },
+   "seat_no": {
+    "x_right": 246,
+    "y": 72,
+    "px": 10,
+    "color": "text_secondary",
+    "example": "Car 01 · Berth 5 Upper (sleeper) / Car 05 · Seat 8F (seat) — game data"
+   },
+   "order_no": {
+    "x": 10,
+    "y": 85,
+    "px": 8,
+    "color": "text_secondary",
+    "example": "Order No. NH0203-0001 (game format, not a real order number)"
+   },
+   "icon": "icon_berth / icon_seat at (10,71)"
+  },
+  "btn_order_details": {
+   "file": "btn_outline_9slice",
+   "pos": [
+    12,
+    292
+   ],
+   "size": [
+    124,
+    24
+   ],
+   "text": "Order details",
+   "x_center": 62,
+   "y": 6,
+   "px": 12,
+   "color": "#B4402A",
+   "clickable": false
+  },
+  "btn_done": {
+   "file": "btn_red_9slice",
+   "pos": [
+    144,
+    292
+   ],
+   "size": [
+    124,
+    24
+   ],
+   "text": "Done",
+   "x_center": 62,
+   "y": 6,
+   "px": 12,
+   "color": "text_on_red"
+  }
+ },
+ "trip_rows": {
+  "note": "same block in s2 trip_card and s3 ticket_card; y = rows_y; values from the chosen train",
+  "train_no": {
+   "x": 10,
+   "y": "y",
+   "px": 12,
+   "color": "text_train_no"
+  },
+  "date": {
+   "x": "train_no end + 8",
+   "y": "y + 1",
+   "px": 10,
+   "color": "text_secondary"
+  },
+  "icon_clock": "x = 246 - durationWidth - 11, y + 2",
+  "duration": {
+   "x_right": 246,
+   "y": "y + 1",
+   "px": 10,
+   "color": "text_secondary"
+  },
+  "dep_time": {
+   "x": 10,
+   "y": "y + 16",
+   "px": 24
+  },
+  "train_arrow": "(106, y + 26), full 48 px",
+  "arr_time": {
+   "x_right": 234,
+   "y": "y + 16",
+   "px": 24
+  },
+  "next_day": {
+   "x": 236,
+   "y": "y + 13",
+   "px": 8,
+   "color": "text_price",
+   "text": "+1"
+  },
+  "dep_station": {
+   "x": 10,
+   "y": "y + 42",
+   "px": 10
+  },
+  "arr_station": {
+   "x_right": 246,
+   "y": "y + 42",
+   "px": 10
+  }
+ },
+ "right_column": {
+  "note": "suggested positions for the existing dialogue box and choices, so the right column lines up with the phone",
+  "dialog_box": {
+   "x": 320,
+   "x_right": 615,
+   "bottom": 355,
+   "height": "26 + lines*16 + 8"
+  },
+  "portrait_48": "(328, box_top - 36), sits on the box's top-left edge",
+  "name": "(384, box_top + 8)",
+  "text": "(334, box_top + 26), line height 16",
+  "choices": {
+   "x": 399,
+   "w": 216,
+   "h": 22,
+   "step": 26,
+   "bottom": "portrait_top - 4"
+  }
+ },
+ "data": {
+  "source": "B's live 12306 English-app check (2026-12-07, Fri Dec 11 search: D965 / D967, second-class seat ¥598, EMU sleeper ¥1000/1120, EMU deluxe sleeper ¥1840/2070) + Ctrip timetable for G323. G4183 dropped: it is an extra holiday train Beijingxi→Neijiangbei, not a regular Beijing→Chengdu train.",
+  "date": "Wed, Feb 03 (2027)",
+  "trains": [
+   {
+    "no": "G323",
+    "dep": "15:00",
+    "arr": "22:28",
+    "plus": "",
+    "dur": "7h28m",
+    "from": "872",
+    "dep_station": "Beijingxi",
+    "arr_station": "Chengdudong",
+    "seats": [
+     [
+      "second-class seat",
+      "872",
+      "book"
+     ],
+     [
+      "first-class seat",
+      "1394",
+      "book"
+     ],
+     [
+      "business-class seat",
+      "2721",
+      "book"
+     ],
+     [
+      "standing ticket",
+      "872",
+      "sold_out"
+     ]
+    ]
+   },
+   {
+    "no": "D965",
+    "dep": "20:36",
+    "arr": "08:41",
+    "plus": "+1",
+    "dur": "12h5m",
+    "from": "598",
+    "dep_station": "Beijingfengtai",
+    "arr_station": "Chengdudong",
+    "story": "the sold-out train (bj-24)",
+    "seats": [
+     [
+      "second-class seat",
+      "598",
+      "sold_out"
+     ],
+     [
+      "EMU sleeper",
+      "1000",
+      "sold_out",
+      {
+       "upper": "1000",
+       "lower": "1120"
+      }
+     ],
+     [
+      "EMU deluxe sleeper",
+      "1840",
+      "book",
+      {
+       "upper": "1840",
+       "lower": "2070"
+      },
+      "2 left"
+     ],
+     [
+      "standing ticket",
+      "598",
+      "sold_out"
+     ]
+    ]
+   },
+   {
+    "no": "D967",
+    "dep": "20:41",
+    "arr": "08:46",
+    "plus": "+1",
+    "dur": "12h5m",
+    "from": "598",
+    "dep_station": "Beijingfengtai",
+    "arr_station": "Chengdudong",
+    "story": "route A: another train",
+    "seats": [
+     [
+      "second-class seat",
+      "598",
+      "book",
+      "7 left"
+     ],
+     [
+      "EMU sleeper",
+      "1000",
+      "book",
+      {
+       "upper": "1000",
+       "lower": "1120"
+      }
+     ],
+     [
+      "EMU deluxe sleeper",
+      "1840",
+      "sold_out",
+      {
+       "upper": "1840",
+       "lower": "2070"
+      }
+     ],
+     [
+      "standing ticket",
+      "598",
+      "sold_out"
+     ]
+    ]
+   }
+  ],
+  "deluxe_vs_second": "1840 / 598 = 3.1x"
+ },
+ "mimi_lines": {
+  "bj-25": "Sold out? Only the deluxe sleeper is left, and it costs way more! It's the Spring Festival rush. Refreshing won't bring seats back. Try another train, or ask at the station window.",
+  "bj-25b (new, tapping Book on the deluxe sleeper)": "Whoa, ¥1840 for one berth! That's about three times a second-class seat. Still want it? It's your trip!",
+  "bj-25b choices": [
+   "Buy it anyway",
+   "Let me look again"
+  ],
+  "bj-27": "We got a berth! / We got a seat! Next stop: Beijing Fengtai Railway Station."
+ }
+}

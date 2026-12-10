@@ -1,0 +1,452 @@
+{
+ "note": "Create my traveler (prologue, after the To-check list). Plan A: one screen. Game pixels on the 640x360 canvas, origin top-left. Art has no text; all text is Fusion Pixel drawn by code (12 px; 24 px = the 12 px font at 2x). No setScale. Approved by B 2026-12-07; passport options shortened 2026-12-08 (long text overflowed the box).",
+ "layers": [
+  {
+   "file": "room_bg.png (from prologue_reels pack)",
+   "pos": [
+    0,
+    0
+   ],
+   "depth": 0
+  },
+  {
+   "file": "ct_frame.png",
+   "pos": [
+    0,
+    0
+   ],
+   "depth": 1,
+   "contains": "card, corner clouds, title plaque, portrait frame + shadow, 4 row labels, 4 option trays with skin / hair-colour / jacket icons, divider, 3 dropdown boxes with icons, cloud beside Next"
+  },
+  {
+   "file": "ct_haircolor_off.png",
+   "pos": [
+    346,
+    163
+   ],
+   "depth": 2,
+   "when": "hairstyle == hijab (covers the hair-colour row)"
+  },
+  {
+   "file": "hairstyle heads (runtime crops)",
+   "depth": 2
+  },
+  {
+   "file": "sel_ring_44.png / sel_ring_36.png",
+   "depth": 3
+  },
+  {
+   "file": "portrait sprite x3 (zoom camera)",
+   "depth": 3
+  },
+  {
+   "file": "dd_arrow_down.png / dd_arrow_up.png",
+   "depth": 3
+  },
+  {
+   "file": "btn_next.png",
+   "pos": [
+    473,
+    301
+   ],
+   "size": [
+    115,
+    34
+   ],
+   "depth": 3,
+   "note": "image includes a 2/3 px drop shadow; the button itself is 113x31"
+  },
+  {
+   "file": "menu (menu_9slice + menu_row_sel_9slice)",
+   "depth": 5
+  }
+ ],
+ "palette": {
+  "text": "#4A2414",
+  "text_secondary": "#7A4224",
+  "cream": "#FCEBC8",
+  "title_plaque": "#545747",
+  "menu_divider": "#E8BE92",
+  "menu_shadow": "rgba(40,20,10,0.47) rect offset (+2,+3)",
+  "contrast": {
+   "title cream/plaque": 6.3,
+   "labels text/label": 10.2,
+   "dropdown text/box": 10.2,
+   "menu text/menu": 10.8,
+   "hijab note/disabled row": 5.6,
+   "Next cream/red": 4.8
+  }
+ },
+ "text_rules": {
+  "vertical_centering": "every y below is the centre of the CAPITAL letters (cap top to baseline), not the font's line box, so descenders (p, g, y) don't pull text up. With Fusion Pixel: top_of_text_box = y - capHeight/2 - (ascent - capHeight); check once in game, adjust ±1 px",
+  "bold": "only the title is bold: draw the same text twice, the second copy at x+1. Everything else is regular (B 12-07)"
+ },
+ "title": {
+  "text": "Create my traveler",
+  "x_center": 320,
+  "y": 33,
+  "px": 24,
+  "color": "cream",
+  "bold": true,
+  "plaque": [
+   149,
+   11,
+   342,
+   44
+  ]
+ },
+ "portrait": {
+  "frame": [
+   59,
+   74,
+   151,
+   182
+  ],
+  "sprite": {
+   "texture": "player_{style}_{hair}_{skin}_{jacket}.png (hijab: hair = none)",
+   "frame": 1,
+   "note": "idle, facing down",
+   "zoom": 3,
+   "screen_rect": [
+    86,
+    94,
+    96,
+    144
+   ],
+   "how": "no setScale: put the 32x48 sprite off-screen (e.g. 2000,0) and add a second camera: this.cameras.add(86, 94, 96, 144).setZoom(3).centerOn(2016, 24); main camera ignores it"
+  }
+ },
+ "rows": [
+  {
+   "key": "skin",
+   "label": "Skin Tone",
+   "label_box": [
+    239,
+    73,
+    102,
+    33
+   ],
+   "tray": [
+    346,
+    73,
+    238,
+    34
+   ],
+   "cells_x_center": [
+    373,
+    419,
+    465,
+    511,
+    557
+   ],
+   "values": [
+    "light",
+    "light_medium",
+    "medium",
+    "tan",
+    "deep"
+   ],
+   "ring": "sel_ring_44.png",
+   "click_area": "cell between dividers, tray height"
+  },
+  {
+   "key": "hairstyle",
+   "label": "Hair Style",
+   "label_box": [
+    239,
+    118,
+    102,
+    33
+   ],
+   "tray": [
+    346,
+    118,
+    238,
+    34
+   ],
+   "cells_x_center": [
+    364,
+    393,
+    422,
+    450,
+    479,
+    508,
+    536,
+    565
+   ],
+   "values": [
+    "short",
+    "buzz",
+    "sidepart",
+    "long",
+    "curly",
+    "locs",
+    "bun",
+    "hijab"
+   ],
+   "ring": "sel_ring_36.png",
+   "click_area": "cell between dividers, tray height"
+  },
+  {
+   "key": "hair",
+   "label": "Hair Color",
+   "label_box": [
+    239,
+    163,
+    102,
+    33
+   ],
+   "tray": [
+    346,
+    163,
+    238,
+    34
+   ],
+   "cells_x_center": [
+    379,
+    436,
+    493,
+    551
+   ],
+   "values": [
+    "black",
+    "darkbrown",
+    "goldbrown",
+    "auburn"
+   ],
+   "ring": "sel_ring_44.png",
+   "click_area": "cell between dividers, tray height"
+  },
+  {
+   "key": "jacket",
+   "label": "Jacket",
+   "label_box": [
+    239,
+    207,
+    102,
+    33
+   ],
+   "tray": [
+    346,
+    207,
+    238,
+    34
+   ],
+   "cells_x_center": [
+    388,
+    465,
+    541
+   ],
+   "values": [
+    "coral",
+    "rose",
+    "lavender"
+   ],
+   "ring": "sel_ring_44.png",
+   "click_area": "cell between dividers, tray height"
+  }
+ ],
+ "hairstyle_heads": {
+  "how": "crop of the player texture for that style with the CURRENT skin / hair / jacket, frame 1, rect x 4–27, y 1–24 (24x24); draw at (cell_x - 12, row_y + 5). Rebuild the 8 heads when skin or hair colour changes",
+  "hijab_hair": "none"
+ },
+ "selection_ring": {
+  "files": {
+   "44": "sel_ring_44.png",
+   "36": "sel_ring_36.png"
+  },
+  "pos": "(cell_x - w/2, row_y - 2)",
+  "size": "w x 38",
+  "note": "centre is transparent so the icon shows through"
+ },
+ "hijab": {
+  "when": "hairstyle == hijab",
+  "show": "ct_haircolor_off.png at (346, 163); hide that row's ring; hair colour value = none",
+  "note_text": {
+   "text": "Covered by the hijab",
+   "x_center": 465,
+   "y": 180.0,
+   "px": 12,
+   "color": "text_secondary"
+  },
+  "switching_back": "restore the last hair colour the player had (default darkbrown)"
+ },
+ "row_label_text": {
+  "x": 249,
+  "y": "row_y + 16.5",
+  "px": 12,
+  "color": "text"
+ },
+ "dropdowns": [
+  {
+   "key": "passport",
+   "box": [
+    55,
+    265,
+    158,
+    28
+   ],
+   "placeholder": "Passport",
+   "text": {
+    "x": 93,
+    "y": 279.0,
+    "px": 12,
+    "color": "text",
+    "note": "shows the chosen option after picking"
+   },
+   "arrow_pos": [
+    191,
+    276
+   ]
+  },
+  {
+   "key": "chinese",
+   "box": [
+    232,
+    265,
+    171,
+    28
+   ],
+   "placeholder": "Chinese Level",
+   "text": {
+    "x": 270,
+    "y": 279.0,
+    "px": 12,
+    "color": "text",
+    "note": "shows the chosen option after picking"
+   },
+   "arrow_pos": [
+    381,
+    276
+   ]
+  },
+  {
+   "key": "diet",
+   "box": [
+    422,
+    265,
+    165,
+    28
+   ],
+   "placeholder": "Dietary Needs",
+   "text": {
+    "x": 460,
+    "y": 279.0,
+    "px": 12,
+    "color": "text",
+    "note": "shows the chosen option after picking"
+   },
+   "arrow_pos": [
+    565,
+    276
+   ]
+  }
+ ],
+ "menu": {
+  "opens": "upward, left edge = dropdown x, width = dropdown w, bottom = dropdown y - 2",
+  "height": "6 + 22 * options",
+  "bg": {
+   "file": "menu_9slice.png",
+   "slice": 8
+  },
+  "row": {
+   "first_y": "menu_y + 3",
+   "h": 22,
+   "divider": "1 px menu_divider at (menu_x+8, row_y), width w-16, between rows",
+   "selected": {
+    "file": "menu_row_sel_9slice.png",
+    "slice": 5,
+    "pos": "(menu_x+4, row_y+1)",
+    "size": "w-8 x 20"
+   },
+   "text": {
+    "x": "menu_x + 10",
+    "y": "row_y + 11",
+    "px": 12,
+    "color": "text"
+   }
+  },
+  "shadow": "draw menu_shadow under the menu",
+  "close": "click an option (dropdown shows the chosen text) or click outside",
+  "arrow": "dd_arrow_up.png while open, dd_arrow_down.png otherwise"
+ },
+ "next_button": {
+  "pos": [
+   473,
+   301
+  ],
+  "size": [
+   113,
+   31
+  ],
+  "text": {
+   "text": "Next",
+   "x_center": 529,
+   "y": 316.5,
+   "px": 12,
+   "color": "cream"
+  },
+  "enabled_when": "all three dropdowns chosen; until then shake 2 px and flash the empty dropdown(s)",
+  "then": "Quick check pre-test (ui_quick_check_layout.json) -> sucked into the phone"
+ },
+ "options": {
+  "skin": [
+   "light",
+   "light_medium",
+   "medium",
+   "tan",
+   "deep"
+  ],
+  "hairstyle": [
+   "short",
+   "buzz",
+   "sidepart",
+   "long",
+   "curly",
+   "locs",
+   "bun",
+   "hijab"
+  ],
+  "hair": [
+   "black",
+   "darkbrown",
+   "goldbrown",
+   "auburn"
+  ],
+  "jacket": [
+   "coral",
+   "rose",
+   "lavender"
+  ],
+  "defaults": {
+   "skin": "medium",
+   "hairstyle": "short",
+   "hair": "darkbrown",
+   "jacket": "coral"
+  },
+  "passport": [
+   "Visa-free",
+   "240h transit",
+   "Need a visa",
+   "Not sure"
+  ],
+  "chinese": [
+   "None",
+   "A few words",
+   "Conversational"
+  ],
+  "diet": [
+   "No restrictions",
+   "Vegetarian",
+   "Halal",
+   "Other"
+  ],
+  "rules": [
+   "appearance never changes story content",
+   "hijab does NOT preselect Halal; looks and situation are independent",
+   "no nationality list; the visa claim reveal (sh-q6, Shanghai border) never judges the player's nationality"
+  ],
+  "passport_trigger": "after the first passport pick: show toast_visa.png (sh-q6 saved to the To-check list); see ui_quick_check_layout.json > visa_toast"
+ },
+ "frame_map": "player_manifest.json: frame 32x48, idle down = frame 1"
+}

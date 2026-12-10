@@ -1,0 +1,186 @@
+{
+  "city": "xian",
+  "name": {
+    "en": "Xi'an",
+    "zh": "西安"
+  },
+  "_说明": "西安（负责人 C）。台词待 C 在资料库填好后替换；现在只有占位，用来测试地图和四城串联。",
+  "npcs": [
+    {
+      "id": "npc_xa_wall_staff",
+      "name": {
+        "en": "City Wall Staff",
+        "zh": "城墙景区工作人员"
+      },
+      "sprite": "npc_xa_wall_staff"
+    },
+    {
+      "id": "npc_xa_tang_performer",
+      "name": {
+        "en": "Tang Performer",
+        "zh": "唐装表演者"
+      },
+      "sprite": "npc_xa_tang_performer"
+    },
+    {
+      "id": "npc_xa_lantern_vendor",
+      "name": {
+        "en": "Lantern Seller",
+        "zh": "花灯摊主"
+      },
+      "sprite": "npc_xa_lantern_vendor"
+    },
+    {
+      "id": "npc_xa_snack_vendor",
+      "name": {
+        "en": "Snack Seller",
+        "zh": "小吃摊主"
+      },
+      "sprite": "npc_xa_snack_vendor"
+    },
+    {
+      "id": "npc_xa_tanghulu_vendor",
+      "name": {
+        "en": "Tanghulu Seller",
+        "zh": "糖葫芦大叔"
+      },
+      "sprite": "npc_xa_tanghulu_vendor"
+    },
+    {
+      "id": "npc_xa_fu_vendor",
+      "name": {
+        "en": "Fu Seller",
+        "zh": "福字摊阿姨"
+      },
+      "sprite": "npc_xa_fu_vendor"
+    },
+    {
+      "id": "npc_xa_hanfu_girl",
+      "name": {
+        "en": "Visitor",
+        "zh": "汉服游客"
+      },
+      "sprite": "npc_xa_hanfu_girl"
+    },
+    {
+      "id": "npc_xa_hanfu_boy",
+      "name": {
+        "en": "Visitor",
+        "zh": "汉服游客"
+      },
+      "sprite": "npc_xa_hanfu_boy"
+    },
+    {
+      "id": "npc_xa_driver",
+      "name": {
+        "en": "Driver",
+        "zh": "网约车司机"
+      },
+      "sprite": "npc_xa_driver"
+    }
+  ],
+  "zones": {
+    "xa-wall": {
+      "bg": "assets/maps/xian/xa_wall_bg.png",
+      "fg": "assets/maps/xian/xa_wall_fg.png",
+      "layout": "assets/maps/xian/xa_wall_layout.json",
+      "tint": "#FFEEDD",
+      "spawn": "player_spawn",
+      "facing": "up",
+      "enter": "xa-arrive",
+      "npcs": [
+        {
+          "id": "npc_xa_wall_staff",
+          "at": "npcs.npc_xa_wall_staff"
+        },
+        {
+          "id": "npc_xa_tang_performer",
+          "at": "npcs.npc_xa_tang_performer"
+        },
+        {
+          "id": "npc_xa_lantern_vendor",
+          "at": "npcs.npc_xa_lantern_vendor"
+        },
+        {
+          "id": "npc_xa_snack_vendor",
+          "at": "npcs.npc_xa_snack_vendor"
+        },
+        {
+          "id": "npc_xa_tanghulu_vendor",
+          "at": "npcs.npc_xa_tanghulu_vendor"
+        },
+        {
+          "id": "npc_xa_fu_vendor",
+          "at": "npcs.npc_xa_fu_vendor"
+        },
+        {
+          "id": "npc_xa_hanfu_girl",
+          "at": "npcs.npc_xa_hanfu_girl"
+        },
+        {
+          "id": "npc_xa_hanfu_boy",
+          "at": "npcs.npc_xa_hanfu_boy"
+        }
+      ],
+      "crowd": "layout",
+      "spots": [
+        {
+          "id": "checkin",
+          "_说明": "B 的打卡点 (480, 276) 是中心，64×32；这里写成左上角坐标，并往下放宽一点",
+          "x": 448,
+          "y": 256,
+          "w": 64,
+          "h": 44,
+          "dialogue": "xa-checkin"
+        }
+      ]
+    }
+  },
+  "dialogues": {
+    "xa-arrive": [
+      {
+        "subtitle": {
+          "en": "February 4, 2027 · 1 day to New Year's Eve · Xi'an City Wall",
+          "zh": "2027年2月4日 · 距除夕1天 · 西安城墙"
+        }
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "(Placeholder) Xi'an! Team member C is writing this chapter. Walk up the red carpet to the city gate. Baa.",
+          "zh": "（占位）西安！这一章由 C 写台词。沿红地毯走到城门口。咩。"
+        },
+        "face": "happy"
+      },
+      {
+        "goal": "Walk to the city gate",
+        "target": "spot:checkin"
+      }
+    ],
+    "xa-checkin": [
+      {
+        "speaker": "npc_xa_wall_staff",
+        "text": {
+          "en": "(Placeholder) Welcome to the Xi'an City Wall! Here's your badge.",
+          "zh": "（占位）欢迎来到西安城墙！这是你的徽章。"
+        }
+      },
+      {
+        "badge": "xian"
+      },
+      {
+        "speaker": "mimi",
+        "text": {
+          "en": "(Placeholder) Next stop: Chaoshan, by plane. That chapter is coming soon! Baa.",
+          "zh": "（占位）下一站：坐飞机去潮汕。这一章还在做！咩。"
+        },
+        "face": "happy"
+      },
+      {
+        "goal": "To be continued: Chaoshan"
+      }
+    ]
+  },
+  "quizzes": {},
+  "cards": {}
+}
