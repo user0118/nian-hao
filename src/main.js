@@ -182,6 +182,20 @@ class BootScene extends Phaser.Scene {
       if (z.fg) this.load.image(z.id + '_fg', z.fg);
       if (z.layout) this.load.json(z.id + '_layout', z.layout);
     });
+    if (!profile.look) {
+      // 序章先开：刷视频只要它自己的几张图，先让玩家看到画面。
+      // 其他章节的图（机舱、上海、北京……）等刷视频的图下完，再在后台慢慢下；进机舱前还没下完就显示 Loading
+      this.registry.set('cfg', { R, font: FONT, enterGame: sc => enterGame(sc, world) });
+      this.registry.set('assetsReady', false);
+      this.load.once('complete', () => {
+        if (this.failed.length) console.error('[年好] 读不到：\n' + [...new Set(this.failed)].join('\n'));
+        this.registry.set('assetsReady', true);
+      });
+      let started = false;
+      this.registry.set('startBackgroundLoad', () => { if (!started) { started = true; this.load.start(); } });
+      this.scene.launch('Reels');
+      return;
+    }
     this.load.once('complete', () => {
       if (this.failed.length) return this.fail();
       // 序章（捏人 → 前测）要用的设置；前测结束时调用 enterGame 进地图
@@ -1274,6 +1288,14 @@ ZoneScene.prototype.res = () => R;
 
 // 序章结束：按玩家捏好的外观读入人物图，再进第一个区域
 function enterGame(scene, world) {
+  // 后台还在下其他章节的图：先显示 Loading，下完再进机舱
+  if (scene.registry.get('assetsReady') === false) {
+    scene.registry.get('startBackgroundLoad')?.();
+    const cam = scene.cameras.main;
+    const t = scene.add.text(cam.midPoint.x, cam.midPoint.y + 150, 'Loading…', { fontFamily: FONT, fontSize: '12px', color: CSS.cream, backgroundColor: '#40332E', padding: { x: 6, y: 3 }, resolution: R }).setOrigin(0.5).setDepth(999);
+    scene.registry.events.once('changedata-assetsReady', () => { t.destroy(); enterGame(scene, world); });
+    return;
+  }
   const profile = scene.registry.get('profile');
   const done = () => {
     BootScene.prototype.makeAnims.call(scene, world);

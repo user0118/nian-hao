@@ -90,7 +90,9 @@ export class ReelsScene extends Phaser.Scene {
     this.counter = this.add.text(450, 236, '', { fontFamily: this.cfg().font, fontSize: '12px', color: '#D5AE72', resolution: this.cfg().R }).setDepth(6);
 
     this.showReel(0);
-    this.preloadVideo();
+    // 刷视频的画面出来了，才开始在后台下其他章节的图；吸入视频晚 4 秒再下，不跟第一屏抢网速
+    this.registry.get('startBackgroundLoad')?.();
+    this.time.delayedCall(4000, () => this.preloadVideo());
 
     // 往下刷：滚轮、↓ / 空格、在屏幕上往上滑
     this.input.on('wheel', (p, o, dx, dy) => { if (dy > 0) this.nextReel(); });
@@ -328,8 +330,8 @@ export class ReelsScene extends Phaser.Scene {
     // 视频的第一帧就是发光的屏幕（B 的设计），所以真正开始播了才把它显示出来，中间不会闪白
     const canvas = this.game.canvas;
     const r = canvas.getBoundingClientRect();
-    const v = this.vidEl || document.createElement('video');
-    if (!this.vidEl) { v.src = PRO + 'transition/pr_suckin.mp4'; v.playsInline = true; document.body.appendChild(v); }
+    if (!this.vidEl) this.preloadVideo();
+    const v = this.vidEl;
     // 视频第一帧里的清单是 B 录的（收藏满的样子），和玩家真正收藏的不一定一样：0.4 秒淡进来，接得柔和一点
     Object.assign(v.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', opacity: 0, pointerEvents: 'auto', cursor: 'pointer', transition: 'opacity 0.4s ease' });
     let ended = false;
