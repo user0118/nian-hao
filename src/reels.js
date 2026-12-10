@@ -85,7 +85,7 @@ export class ReelsScene extends Phaser.Scene {
     // 右边的操作提示：深色底板，墙是浅色的
     this.add.rectangle(440, 110, 190, 146, 0x40332E, 0.88).setOrigin(0).setDepth(5.9).setStrokeStyle(1, 0xD5AE72);
     const hint = (y, s) => this.add.text(450, y, s, { fontFamily: this.cfg().font, fontSize: '12px', color: '#F1E8D8', resolution: this.cfg().R, wordWrap: { width: 172 }, lineSpacing: 3 }).setDepth(6);
-    this.hint1 = hint(120, 'Scroll, swipe up or press ↓\nfor the next post');
+    this.hint1 = hint(120, 'Scroll or swipe to move\nup and down (↑ ↓)');
     this.hint2 = hint(165, 'Posts with a claim are saved\nfor you automatically.\nTap the bubble or press C\nto read comments.');
     this.counter = this.add.text(450, 236, '', { fontFamily: this.cfg().font, fontSize: '12px', color: '#D5AE72', resolution: this.cfg().R }).setDepth(6);
 
@@ -95,7 +95,8 @@ export class ReelsScene extends Phaser.Scene {
     this.time.delayedCall(4000, () => this.preloadVideo());
 
     // 往下刷：滚轮、↓ / 空格、在屏幕上往上滑
-    this.input.on('wheel', (p, o, dx, dy) => { if (dy > 0) this.nextReel(); });
+    this.input.on('wheel', (p, o, dx, dy) => { if (dy > 0) this.nextReel(); else if (dy < 0) this.prevReel(); });
+    this.input.keyboard.on('keydown-UP', () => this.prevReel());
     this.input.keyboard.on('keydown-DOWN', () => this.nextReel());
     this.input.keyboard.on('keydown-SPACE', () => this.nextReel());
     this.input.keyboard.on('keydown-S', () => this.nextReel());
@@ -104,6 +105,7 @@ export class ReelsScene extends Phaser.Scene {
     this.input.on('pointerdown', p => { this.dragY = p.y; });
     this.input.on('pointerup', p => {
       if (this.dragY != null && this.dragY - p.y > 30 * this.cfg().R) this.nextReel();
+      else if (this.dragY != null && p.y - this.dragY > 30 * this.cfg().R) this.prevReel();   // 往下拖：回上一条
       this.dragY = null;
     });
     this.cameras.main.fadeIn(500, 0, 0, 0);
@@ -280,6 +282,27 @@ export class ReelsScene extends Phaser.Scene {
       targets: [cur.v, cur.o, nxt.v, nxt.o], y: `-=${VIDEO_H}`, duration: 200, ease: 'Sine.inOut',
       onComplete: () => {
         this.index += 1;
+        this.showReel(this.index);
+        this.sliding = false;
+      }
+    });
+  }
+
+  // 上一条：当前这条往下滑出，上一条从上面滑进来
+  prevReel() {
+    if (this.sheet) return this.closeComments();
+    if (this.sliding || this.mode === 'leaving' || this.index === 0) return;
+    if (this.autoSave) this.autoSave.remove();
+    const cur = this.page;
+    const prv = this.buildReelPage(this.index - 1, -VIDEO_H);
+    this.videoLayer.add(prv.v);
+    this.overLayer.add(prv.o);
+    this.sliding = true;
+    if (this.toastC) { this.toastC.destroy(); this.toastC = null; }
+    this.tweens.add({
+      targets: [cur.v, cur.o, prv.v, prv.o], y: `+=${VIDEO_H}`, duration: 200, ease: 'Sine.inOut',
+      onComplete: () => {
+        this.index -= 1;
         this.showReel(this.index);
         this.sliding = false;
       }
